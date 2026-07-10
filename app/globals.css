@@ -1,0 +1,174 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* -------------------------------------------------------------------------- */
+/* Design tokens — light theme (default)                                       */
+/* -------------------------------------------------------------------------- */
+:root {
+  /* Brand & accent */
+  --primary: #cc785c;
+  --primary-active: #a9583e;
+  --primary-disabled: #e6dfd8;
+
+  --accent-teal: #5db8a6;
+  --accent-amber: #e8a55a;
+
+  /* Surface — warm cream canvas + dark navy product surface */
+  --canvas: #faf9f5;
+  --surface-soft: #f5f0e8;
+  --surface-card: #efe9de;
+  --surface-cream-strong: #e8e0d2;
+  --surface-dark: #181715;
+  --surface-dark-elevated: #252320;
+  --surface-dark-soft: #1f1e1b;
+
+  /* Hairlines */
+  --hairline: #e6dfd8;
+  --hairline-soft: #ebe6df;
+
+  /* Text */
+  --ink: #141413;
+  --body-strong: #252523;
+  --body: #3d3d3a;
+  --muted: #6c6a64;
+  --muted-soft: #8e8b82;
+
+  --on-primary: #ffffff;
+  --on-dark: #faf9f5;
+  --on-dark-soft: #a09d96;
+
+  /* Semantic */
+  --success: #5db872;
+  --warning: #d4a017;
+  --error: #c64545;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Dark theme overrides — invert canvas/ink; keep coral voltage                */
+/* -------------------------------------------------------------------------- */
+[data-theme="dark"] {
+  --canvas: #181715;
+  --surface-soft: #1f1e1b;
+  --surface-card: #252320;
+  --surface-cream-strong: #2e2c29;
+  --surface-dark: #0d0c0b;
+  --surface-dark-elevated: #1a1916;
+  --surface-dark-soft: #141413;
+
+  --hairline: #2e2c29;
+  --hairline-soft: #252320;
+
+  --ink: #faf9f5;
+  --body-strong: #ebe6df;
+  --body: #d4d2cc;
+  --muted: #a09d96;
+  --muted-soft: #6c6a64;
+
+  --on-dark: #faf9f5;
+  --on-dark-soft: #a09d96;
+
+  /* Coral stays — it's the brand voltage. We just nudge primary-active darker
+     so hover states still register against the deeper canvas. */
+  --primary: #cc785c;
+  --primary-active: #b8674b;
+  --primary-disabled: #3a3833;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Base resets                                                                 */
+/* -------------------------------------------------------------------------- */
+html,
+body {
+  background-color: var(--canvas);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  font-weight: 400;
+}
+
+/* Smooth theme transition on color tokens (not on transform/opacity, to keep
+   cheap). Limit to color/background-color/border-color so we don't transition
+   layout. */
+*,
+*::before,
+*::after {
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Typography utilities                                                        */
+/* -------------------------------------------------------------------------- */
+.font-display {
+  font-family: var(--font-display), Garamond, "Times New Roman", serif;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.text-display-xl {
+  font-family: var(--font-display), Garamond, serif;
+  font-size: 64px;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.023em;
+}
+
+.text-display-lg {
+  font-family: var(--font-display), Garamond, serif;
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.text-display-md {
+  font-family: var(--font-display), Garamond, serif;
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.text-display-sm {
+  font-family: var(--font-display), Garamond, serif;
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Code window mockup — used in Hero                                          */
+/* -------------------------------------------------------------------------- */
+.code-line::before {
+  content: attr(data-line);
+  display: inline-block;
+  width: 1.75rem;
+  margin-right: 1rem;
+  color: var(--muted-soft);
+  text-align: right;
+  user-select: none;
+}
+
+.code-keyword {
+  color: #d4a07a;
+}
+.code-string {
+  color: #97c9a3;
+}
+.code-comment {
+  color: var(--muted-soft);
+  font-style: italic;
+}
+.code-fn {
+  color: #c9b8e0;
+}
+.code-num {
+  color: #e8a55a;
+}
