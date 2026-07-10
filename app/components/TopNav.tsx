@@ -12,7 +12,7 @@ const navItems = [
 export function TopNav() {
   return (
     <header className="sticky top-0 z-40 w-full border-b border-hairline bg-canvas/85 backdrop-blur-md">
-      <nav className="mx-auto flex h-16 max-w-content items-center justify-between px-lg">
+      <nav className="mx-auto flex h-16 max-w-content items-center justify-between px-md">
         {/* Brand: spike-mark + wordmark */}
         <Link href="/" className="flex items-center gap-xs text-ink">
           <SpikeMark size={18} className="text-ink" />

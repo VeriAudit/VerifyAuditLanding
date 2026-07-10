@@ -55,7 +55,7 @@ const config: Config = {
         xxs: "4px",
       },
       maxWidth: {
-        content: "1200px",
+        content: "1400px",
       },
     },
   },

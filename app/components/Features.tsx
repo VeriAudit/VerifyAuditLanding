@@ -25,7 +25,7 @@ const features = [
 export function Features() {
   return (
     <section id="product" className="bg-canvas">
-      <div className="mx-auto max-w-content px-lg py-section">
+      <div className="mx-auto max-w-content px-md py-section">
         {/* Section header */}
         <div className="mb-xxl max-w-2xl">
           <span className="mb-sm inline-block text-xs font-medium uppercase tracking-[0.12em] text-muted">

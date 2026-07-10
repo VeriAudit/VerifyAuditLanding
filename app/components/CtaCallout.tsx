@@ -3,7 +3,7 @@ import Link from "next/link";
 export function CtaCallout() {
   return (
     <section className="bg-canvas pb-section">
-      <div className="mx-auto max-w-content px-lg">
+      <div className="mx-auto max-w-content px-md">
         <div className="rounded-lg bg-primary p-xxl text-center text-on-primary">
           <h2 className="text-display-md text-on-primary">
             Start your first audit in under five minutes.

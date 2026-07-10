@@ -4,7 +4,7 @@ import { Play } from "lucide-react";
 export function Hero() {
   return (
     <section className="relative">
-      <div className="mx-auto max-w-content px-lg pb-section pt-xxl">
+      <div className="mx-auto max-w-content px-md pb-section pt-section">
         <div className="grid items-center gap-xxl lg:grid-cols-2">
           {/* Left column — editorial headline + CTAs */}
           <div className="max-w-xl">

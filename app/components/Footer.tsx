@@ -41,7 +41,7 @@ const columns = [
 export function Footer() {
   return (
     <footer className="bg-surface-dark text-on-dark-soft">
-      <div className="mx-auto max-w-content px-lg py-xxl">
+      <div className="mx-auto max-w-content px-md py-xxl">
         {/* Brand row */}
         <div className="mb-xxl flex items-center gap-xs text-on-dark">
           <SpikeMark size={20} className="text-on-dark" />
