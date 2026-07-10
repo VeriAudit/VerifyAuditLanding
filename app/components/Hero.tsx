@@ -31,7 +31,9 @@ export function Hero() {
                 Try free for 30 days
               </Link>
               <Link
-                href="#demo"
+                href="https://youtu.be/9opYjf83a9A"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex h-11 items-center gap-xs justify-center rounded-md border border-hairline bg-canvas px-lg text-base font-medium text-ink hover:bg-surface-soft"
               >
                 <Play className="h-4 w-4" aria-hidden="true" />
