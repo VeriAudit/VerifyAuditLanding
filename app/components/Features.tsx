@@ -1,5 +1,4 @@
 import { Upload, Wand2, Library } from "lucide-react";
-import { FeatureCard } from "./FeatureCard";
 
 const features = [
   {
@@ -26,7 +25,7 @@ export function Features() {
   return (
     <section id="product" className="bg-canvas">
       <div className="mx-auto max-w-content px-md py-section">
-        {/* Section header */}
+        {/* Section header — sits flush with the columns below, no extra card surface */}
         <div className="mb-xxl max-w-2xl">
           <span className="mb-sm inline-block text-xs font-medium uppercase tracking-[0.12em] text-muted">
             The workflow
@@ -39,16 +38,27 @@ export function Features() {
           </p>
         </div>
 
-        {/* 3-up feature grid */}
-        <div className="grid gap-lg md:grid-cols-2 lg:grid-cols-3">
-          {features.map((f) => (
-            <FeatureCard
-              key={f.title}
-              icon={f.icon}
-              title={f.title}
-              description={f.description}
-            />
-          ))}
+        {/* Three columns on canvas, divided by vertical hairlines (no card backgrounds) */}
+        <div className="grid grid-cols-1 md:grid-cols-3 md:divide-x md:divide-hairline">
+          {features.map((f, idx) => {
+            const Icon = f.icon;
+            return (
+              <div
+                key={f.title}
+                className={`px-md py-md md:py-xs ${idx === 0 ? "md:pl-0" : ""} ${
+                  idx === features.length - 1 ? "md:pr-0" : ""
+                }`}
+              >
+                <div className="mb-md inline-flex h-10 w-10 items-center justify-center rounded-md bg-surface-card">
+                  <Icon className="h-5 w-5 text-primary" aria-hidden="true" />
+                </div>
+                <h3 className="mb-sm text-lg font-medium text-ink">{f.title}</h3>
+                <p className="text-base font-normal leading-relaxed text-body">
+                  {f.description}
+                </p>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>
