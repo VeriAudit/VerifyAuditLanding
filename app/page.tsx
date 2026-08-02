@@ -1,7 +1,8 @@
 import { Hero } from "./components/Hero";
 import { Features } from "./components/Features";
 import { SourceToOpinion } from "./components/SourceToOpinion";
-import { WhatsNext } from "./components/WhatsNext";
+import { DeterministicCore } from "./components/DeterministicCore";
+import { Pricing } from "./components/Pricing";
 import { CtaCallout } from "./components/CtaCallout";
 import { Footer } from "./components/Footer";
 
@@ -11,7 +12,8 @@ export default function Home() {
       <Hero />
       <Features />
       <SourceToOpinion />
-      <WhatsNext />
+      <DeterministicCore />
+      <Pricing />
       <CtaCallout />
       <Footer />
     </>

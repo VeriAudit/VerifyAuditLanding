@@ -1,6 +1,6 @@
-# VerifyAudit Landing
+# VeriAudit Landing
 
-Marketing landing page for **VerifyAudit** — an Excel add-in for Pakistani audit teams that imports PDF bank statements, scanned invoices, WHT challans and runs local OCR (Tesseract) + LLM parsing (Groq) to write structured rows straight into the workbook.
+Marketing landing page for **VeriAudit** — an Excel add-in for Pakistani audit teams that imports PDF bank statements, scanned invoices, WHT challans and runs local OCR (Tesseract) + LLM parsing (Groq) to write structured rows straight into the workbook.
 
 This is the marketing site. The actual product code lives in the [DataClearance](https://github.com/MuhammadMustafa18/dataclearance) repo.
 
@@ -29,4 +29,4 @@ npm start
 
 ## Design system
 
-Editorial cream canvas + coral primary + dark navy product surface — modeled on claude.com. Token reference in `tailwind.config.ts` and `app/globals.css`.
+Editorial cream canvas + Excel-green primary + dark navy product surface — modeled on claude.com. Token reference in `tailwind.config.ts` and `app/globals.css`.

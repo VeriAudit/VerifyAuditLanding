@@ -45,7 +45,7 @@ export function Footer() {
         {/* Brand row */}
         <div className="mb-xxl flex items-center gap-xs text-on-dark">
           <SpikeMark size={20} className="text-on-dark" />
-          <span className="font-display text-xl tracking-tight">VerifyAudit</span>
+          <span className="font-display text-xl tracking-tight">VeriAudit</span>
         </div>
 
         {/* 4-col link grid */}
@@ -73,7 +73,7 @@ export function Footer() {
 
         {/* Bottom row */}
         <div className="mt-xxl flex flex-col items-start justify-between gap-sm border-t border-on-dark-soft/15 pt-lg text-xs text-on-dark-soft sm:flex-row sm:items-center">
-          <span>© 2026 VerifyAudit. All rights reserved.</span>
+          <span>© 2026 VeriAudit. All rights reserved.</span>
           <span className="font-mono">
             Built for Pakistani audit teams · Karachi · Lahore · Islamabad
           </span>

@@ -16,7 +16,7 @@ export function CtaCallout() {
               href="#download"
               className="inline-flex h-11 items-center justify-center rounded-md bg-canvas px-lg text-base font-medium text-ink hover:bg-surface-soft"
             >
-              Get VerifyAudit
+              Get VeriAudit
             </Link>
             <Link
               href="#contact"

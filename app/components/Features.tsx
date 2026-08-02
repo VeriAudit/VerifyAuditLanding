@@ -5,7 +5,7 @@ const features = [
     icon: Upload,
     title: "Import documents",
     description:
-      "PDF, JPG, PNG or XLSX. Drop them in, tag with a document type — bank statement, invoice, WHT challan, other — and VerifyAudit handles the rest.",
+      "PDF, JPG, PNG or XLSX. Drop them in, tag with a document type — bank statement, invoice, WHT challan, other — and VeriAudit handles the rest.",
   },
   {
     icon: Wand2,
@@ -34,7 +34,7 @@ export function Features() {
             From a folder of PDFs to a working paper, in three steps.
           </h2>
           <p className="mt-md text-lg leading-relaxed text-body">
-            VerifyAudit sits inside Excel. You import, it extracts, you keep going.
+            VeriAudit sits inside Excel. You import, it extracts, you keep going.
           </p>
         </div>
 

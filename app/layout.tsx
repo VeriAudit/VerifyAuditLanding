@@ -27,7 +27,7 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "VerifyAudit — Audit-ready evidence, organized as you go",
+  title: "VeriAudit — Audit-ready evidence, organized as you go",
   description:
     "An Excel add-in for Pakistani audit teams. Import PDFs, run local OCR + LLM parsing, and write structured rows straight into your workbook.",
 };

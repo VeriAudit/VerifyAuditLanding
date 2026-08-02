@@ -16,7 +16,7 @@ export function TopNav() {
         {/* Brand: spike-mark + wordmark */}
         <Link href="/" className="flex items-center gap-xs text-ink">
           <SpikeMark size={18} className="text-ink" />
-          <span className="font-display text-xl tracking-tight">VerifyAudit</span>
+          <span className="font-display text-xl tracking-tight">VeriAudit</span>
         </Link>
 
         {/* Center nav (desktop) */}
@@ -45,7 +45,7 @@ export function TopNav() {
             href="#download"
             className="inline-flex h-10 items-center justify-center rounded-md bg-primary px-md text-sm font-medium text-on-primary hover:bg-primary-active"
           >
-            Try VerifyAudit
+            Try VeriAudit
           </Link>
           <ThemeToggle />
         </div>
