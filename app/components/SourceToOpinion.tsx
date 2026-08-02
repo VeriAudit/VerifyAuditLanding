@@ -87,11 +87,26 @@ export function SourceToOpinion() {
                     engine
                   </span>
                 </div>
-                {/* Active dot on the orbit */}
+                {/* Active dot on the orbit — auto-orbits the engine clockwise */}
                 <span
                   aria-hidden="true"
-                  className="absolute bottom-2 right-6 h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-surface-card"
+                  className="animate-orbit absolute left-1/2 top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald-500 ring-2 ring-surface-card"
                 />
+                {/* Keyframes for the orbit animation */}
+                <style>{`
+                  @keyframes orbit {
+                    from { offset-distance: 0%;   offset-rotate: 0deg; }
+                    to   { offset-distance: 100%; offset-rotate: 360deg; }
+                  }
+                  .animate-orbit {
+                    offset-path: circle(80px at center);
+                    offset-rotate: 0deg;
+                    animation: orbit 8s linear infinite;
+                  }
+                  @media (prefers-reduced-motion: reduce) {
+                    .animate-orbit { animation: none; offset-distance: 0%; }
+                  }
+                `}</style>
               </div>
               <div className="mt-md font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
                 One file · Fully traced
