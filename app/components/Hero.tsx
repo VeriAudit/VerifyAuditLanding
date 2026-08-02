@@ -1,54 +1,12 @@
 import Link from "next/link";
 import {
   ArrowRight,
-  FileText,
   Sparkles,
-  GitMerge,
-  CheckCircle2,
   FileBarChart,
   FileSpreadsheet,
   Bot,
   ShieldCheck,
 } from "lucide-react";
-import { VeriAiBubble } from "./VeriAiBubble";
-
-const steps = [
-  {
-    n: "1",
-    title: "Import",
-    body: "Bring in all your documents",
-    icon: FileText,
-    color: "text-sky-400",
-  },
-  {
-    n: "2",
-    title: "Extract",
-    body: "AI reads and extracts data",
-    icon: Sparkles,
-    color: "text-violet-400",
-  },
-  {
-    n: "3",
-    title: "Match",
-    body: "Reconcile with bank & ledgers",
-    icon: GitMerge,
-    color: "text-emerald-400",
-  },
-  {
-    n: "4",
-    title: "Validate",
-    body: "Check rules, ties & anomalies",
-    icon: CheckCircle2,
-    color: "text-amber-400",
-  },
-  {
-    n: "5",
-    title: "Report",
-    body: "Generate reports & dashboards",
-    icon: FileBarChart,
-    color: "text-rose-400",
-  },
-];
 
 const ribbonTabs = [
   "File",
@@ -99,24 +57,7 @@ const kpis = [
 
 export function Hero() {
   return (
-    <section className="relative isolate overflow-hidden bg-[#0b1530] text-white">
-      {/* Red wave at the very top */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[180px] overflow-hidden"
-      >
-        <svg
-          viewBox="0 0 1440 180"
-          preserveAspectRatio="none"
-          className="h-full w-full"
-        >
-          <path
-            d="M0,0 L1440,0 L1440,80 C1200,160 960,30 720,70 C480,110 240,30 0,90 Z"
-            fill="#cc3a4a"
-          />
-        </svg>
-      </div>
-
+    <section className="relative isolate overflow-hidden bg-surface-dark text-white">
       {/* Decorative dot grid */}
       <div
         aria-hidden="true"
@@ -128,8 +69,8 @@ export function Hero() {
         }}
       />
 
-      <div className="relative mx-auto max-w-content px-md pb-section pt-[140px]">
-        <div className="grid items-start gap-xl lg:grid-cols-[1.05fr_0.55fr_1.4fr]">
+      <div className="relative mx-auto max-w-content px-md py-section">
+        <div className="grid items-start gap-xl lg:grid-cols-2">
           {/* Left column — editorial headline + CTAs */}
           <div className="max-w-xl">
             <span className="mb-md inline-flex items-center gap-xs rounded-pill bg-emerald-500/15 px-sm py-xxs text-xs font-semibold uppercase tracking-[0.14em] text-emerald-300">
@@ -139,7 +80,7 @@ export function Hero() {
 
             <h1 className="text-display-xl text-white">
               From Documents to Decisions.{" "}
-              <span className="font-display italic text-[#cc785c]">
+              <span className="font-display italic text-[#217346]">
                 Automatically.
               </span>
             </h1>
@@ -166,59 +107,7 @@ export function Hero() {
             </div>
 
             {/* Bottom feature row */}
-            <div className="mt-xl flex flex-wrap gap-lg">
-              <div className="flex items-center gap-xs">
-                <FileSpreadsheet className="h-4 w-4 text-emerald-400" aria-hidden="true" />
-                <div className="leading-tight">
-                  <div className="text-sm font-semibold text-white">Excel-Native</div>
-                  <div className="text-xs text-slate-400">Works inside Excel</div>
-                </div>
-              </div>
-              <div className="flex items-center gap-xs">
-                <Bot className="h-4 w-4 text-emerald-400" aria-hidden="true" />
-                <div className="leading-tight">
-                  <div className="text-sm font-semibold text-white">AI-Powered</div>
-                  <div className="text-xs text-slate-400">Built for auditors</div>
-                </div>
-              </div>
-              <div className="flex items-center gap-xs">
-                <ShieldCheck className="h-4 w-4 text-emerald-400" aria-hidden="true" />
-                <div className="leading-tight">
-                  <div className="text-sm font-semibold text-white">Secure &amp; Private</div>
-                  <div className="text-xs text-slate-400">Your data stays yours</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Middle column — 5-step process */}
-          <div className="relative hidden lg:block">
-            <div className="flex flex-col gap-md pt-md">
-              {steps.map((s) => {
-                const Icon = s.icon;
-                return (
-                  <div
-                    key={s.n}
-                    className="flex items-start gap-md rounded-lg border border-white/10 bg-white/[0.03] p-md"
-                  >
-                    <div className={`shrink-0 ${s.color}`}>
-                      <Icon className="h-6 w-6" aria-hidden="true" />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="flex items-baseline gap-xs">
-                        <span className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-400">
-                          {s.n}.
-                        </span>
-                        <span className="text-base font-semibold text-white">
-                          {s.title}
-                        </span>
-                      </div>
-                      <div className="text-sm text-slate-400">{s.body}</div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+            <div className="mt-xl flex flex-wrap gap-lg" />
           </div>
 
           {/* Right column — Excel product mockup */}
@@ -300,11 +189,11 @@ export function Hero() {
               </div>
 
               {/* Ribbon — tabs */}
-              <div className="flex items-center gap-xs overflow-x-auto border-b border-slate-200 bg-slate-50 px-md py-xs text-xs font-medium text-slate-600">
+              <div className="flex items-center gap-xs overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] border-b border-slate-200 bg-slate-50 px-md py-xs text-xs font-medium text-slate-600 [&::-webkit-scrollbar]:hidden">
                 {ribbonTabs.map((t) => (
                   <span
                     key={t}
-                    className={`whitespace-nowrap rounded px-xs py-xxs ${
+                    className={`shrink-0 whitespace-nowrap rounded px-xs py-xxs ${
                       t === "Veri Audit"
                         ? "bg-white text-slate-900 shadow-sm ring-1 ring-slate-200"
                         : "hover:text-slate-900"
@@ -356,7 +245,7 @@ export function Hero() {
                           cy="18"
                           r="14"
                           fill="none"
-                          stroke="#cc785c"
+                          stroke="#e8a55a"
                           strokeWidth="4"
                           strokeDasharray="60 88"
                           strokeLinecap="round"
@@ -480,8 +369,6 @@ export function Hero() {
               </div>
             </div>
 
-            {/* Chat bubble — bottom right (interactive) */}
-            <VeriAiBubble />
           </div>
         </div>
       </div>

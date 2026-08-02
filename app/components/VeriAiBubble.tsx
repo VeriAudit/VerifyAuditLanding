@@ -25,13 +25,13 @@ export function VeriAiBubble() {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="absolute -bottom-6 right-4 z-10 hidden sm:block">
+    <div className="fixed bottom-6 right-6 z-50 hidden sm:block">
       {/* Panel */}
       {open && (
         <div
           role="dialog"
           aria-label="Veri AI assistant"
-          className="absolute bottom-16 right-0 w-72 overflow-hidden rounded-xl bg-white text-slate-900 shadow-2xl ring-1 ring-slate-200"
+          className="absolute bottom-20 right-0 w-80 overflow-hidden rounded-xl bg-white text-slate-900 shadow-2xl ring-1 ring-slate-200"
         >
           {/* Panel header */}
           <div className="flex items-center gap-sm bg-primary px-md py-sm text-white">
@@ -118,25 +118,20 @@ export function VeriAiBubble() {
         </div>
       )}
 
-      {/* Bubble trigger */}
+      {/* Bubble trigger — logo-only FAB */}
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-controls="veri-ai-panel"
-        className="flex items-center gap-sm rounded-xl bg-white px-md py-sm text-left shadow-xl ring-1 ring-slate-200 transition hover:-translate-y-0.5 hover:shadow-2xl"
+        aria-label="Open Veri AI"
+        className="group relative flex h-14 w-14 items-center justify-center rounded-full bg-primary text-on-primary shadow-2xl ring-1 ring-black/10 transition hover:scale-105 hover:shadow-[0_20px_50px_-10px_rgba(33,115,70,0.5)]"
       >
-        <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-on-primary">
-          <Bot className="h-4 w-4" aria-hidden="true" />
-        </div>
-        <div className="leading-tight">
-          <div className="text-xs font-semibold text-slate-900">
-            Hi! I&apos;m Veri AI.
-          </div>
-          <div className="text-[11px] text-slate-500">Ask me anything.</div>
-        </div>
-        <span className="ml-xs flex h-5 min-w-5 items-center justify-center rounded-full bg-rose-500 px-xs text-[10px] font-bold text-white">
-          1
+        <Bot className="h-6 w-6" aria-hidden="true" />
+        {/* Notification dot with subtle pulse */}
+        <span className="pointer-events-none absolute -right-0.5 -top-0.5 flex h-3.5 w-3.5">
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-rose-500 opacity-60" />
+          <span className="relative inline-flex h-3.5 w-3.5 rounded-full bg-rose-500 ring-2 ring-canvas" />
         </span>
       </button>
     </div>

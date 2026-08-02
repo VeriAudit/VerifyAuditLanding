@@ -7,9 +7,9 @@
 /* -------------------------------------------------------------------------- */
 :root {
   /* Brand & accent */
-  --primary: #cc785c;
-  --primary-active: #a9583e;
-  --primary-disabled: #e6dfd8;
+  --primary: #217346;
+  --primary-active: #1a5c38;
+  --primary-disabled: #cfe1d6;
 
   --accent-teal: #5db8a6;
   --accent-amber: #e8a55a;
@@ -68,11 +68,10 @@
   --on-dark: #faf9f5;
   --on-dark-soft: #a09d96;
 
-  /* Coral stays — it's the brand voltage. We just nudge primary-active darker
-     so hover states still register against the deeper canvas. */
-  --primary: #cc785c;
-  --primary-active: #b8674b;
-  --primary-disabled: #3a3833;
+  /* Excel-green brand — stays vibrant in both themes. */
+  --primary: #217346;
+  --primary-active: #1a5c38;
+  --primary-disabled: #2a3a30;
 }
 
 /* -------------------------------------------------------------------------- */

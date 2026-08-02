@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Cormorant_Garamond, JetBrains_Mono } from "next/font/google";
 import { ThemeProvider } from "./components/ThemeProvider";
 import { TopNav } from "./components/TopNav";
+import { VeriAiBubble } from "./components/VeriAiBubble";
 import "./globals.css";
 
 const display = Cormorant_Garamond({
@@ -51,6 +52,7 @@ export default function RootLayout({
         >
           <TopNav />
           <main>{children}</main>
+          <VeriAiBubble />
         </ThemeProvider>
       </body>
     </html>
