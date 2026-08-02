@@ -4,15 +4,16 @@ import { ArrowRight, Sparkles } from "lucide-react";
 
 export function Hero() {
   return (
-    <section className="relative isolate overflow-hidden bg-surface-dark text-white">
+    <section className="relative isolate overflow-hidden bg-canvas text-ink">
       {/* Decorative dot grid */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.07]"
+        className="pointer-events-none absolute inset-0 opacity-[0.05]"
         style={{
           backgroundImage:
-            "radial-gradient(circle at 1px 1px, rgba(255,255,255,0.7) 1px, transparent 0)",
+            "radial-gradient(circle at 1px 1px, currentColor 1px, transparent 0)",
           backgroundSize: "20px 20px",
+          color: "var(--ink)",
         }}
       />
 
@@ -20,19 +21,19 @@ export function Hero() {
         <div className="grid items-start gap-xl lg:grid-cols-2">
           {/* Left column — editorial headline + CTAs */}
           <div className="max-w-xl">
-            <span className="mb-md inline-flex items-center gap-xs rounded-pill bg-emerald-500/15 px-sm py-xxs text-xs font-semibold uppercase tracking-[0.14em] text-emerald-300">
+            <span className="mb-md inline-flex items-center gap-xs rounded-pill bg-emerald-500/15 px-sm py-xxs text-xs font-semibold uppercase tracking-[0.14em] text-emerald-700">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               AI for Modern Auditors
             </span>
 
-            <h1 className="text-display-xl text-white">
+            <h1 className="text-display-xl text-ink">
               From Documents to Decisions.{" "}
               <span className="font-display italic text-[#217346]">
                 Automatically.
               </span>
             </h1>
 
-            <p className="mt-lg max-w-md text-base leading-relaxed text-slate-300">
+            <p className="mt-lg max-w-md text-base leading-relaxed text-body">
               Veri Audit automates data extraction, reconciliation, validation
               and reporting — so you can focus on what really matters.
             </p>
@@ -47,7 +48,7 @@ export function Hero() {
               </Link>
               <Link
                 href="#features"
-                className="inline-flex h-11 items-center justify-center rounded-md border border-white/20 bg-white/5 px-lg text-base font-medium text-white hover:bg-white/10"
+                className="inline-flex h-11 items-center justify-center rounded-md border border-hairline bg-canvas px-lg text-base font-medium text-ink hover:bg-surface-soft"
               >
                 Explore Features
               </Link>
@@ -62,7 +63,7 @@ export function Hero() {
               width={1536}
               height={1024}
               priority
-              className="h-auto w-full rounded-xl shadow-[0_30px_80px_-20px_rgba(0,0,0,0.5)] ring-1 ring-white/10"
+              className="h-auto w-full rounded-xl shadow-[0_30px_80px_-20px_rgba(0,0,0,0.18)] ring-1 ring-hairline"
             />
           </div>
         </div>
