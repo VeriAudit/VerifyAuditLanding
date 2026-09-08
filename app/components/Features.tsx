@@ -1,64 +1,52 @@
-import { Upload, Wand2, Library } from "lucide-react";
+import { Play } from "lucide-react";
 
-const features = [
-  {
-    icon: Upload,
-    title: "Import documents",
-    description:
-      "PDF, JPG, PNG or XLSX. Drop them in, tag with a document type — bank statement, invoice, WHT challan, other — and VeriAudit handles the rest.",
-  },
-  {
-    icon: Wand2,
-    title: "Extract structured data",
-    description:
-      "Two-stage pipeline: Tesseract OCR for scanned pages, Groq LLM for typed fields. Bank statements and invoices parse into clean, audit-ready rows.",
-  },
-  {
-    icon: Library,
-    title: "Searchable library",
-    description:
-      "Every imported file indexed in a hidden worksheet. Filter, audit-trail, export. Your documents never leave your machine — OCR runs locally.",
-  },
-];
+// Video path: Place your video in the public directory (e.g. /demo.mp4) or update this src path.
+const VIDEO_SRC = "/demo.mp4";
 
 export function Features() {
   return (
-    <section id="product" className="bg-canvas">
-      <div className="mx-auto max-w-content px-md py-section">
-        {/* Section header — sits flush with the columns below, no extra card surface */}
-        <div className="mb-xxl max-w-2xl">
-          <span className="mb-sm inline-block text-xs font-medium uppercase tracking-[0.12em] text-muted">
-            The workflow
+    <section id="demo-video" className="bg-canvas border-b border-hairline py-section scroll-mt-12">
+      <div className="mx-auto max-w-content px-md">
+        {/* Section Header */}
+        <div className="mb-xl max-w-2xl">
+          <span className="mb-sm inline-block font-mono text-xs uppercase tracking-[0.18em] text-muted">
+            Product Walkthrough
           </span>
           <h2 className="text-display-lg text-ink">
-            From a folder of PDFs to a working paper, in three steps.
+            See VeriAudit in action.
           </h2>
           <p className="mt-md text-lg leading-relaxed text-body">
-            VeriAudit sits inside Excel. You import, it extracts, you keep going.
+            Watch how VeriAudit automates data extraction, reconciliation, and working paper generation directly inside Excel.
           </p>
         </div>
 
-        {/* Three columns on canvas, divided by vertical hairlines (no card backgrounds) */}
-        <div className="grid grid-cols-1 md:grid-cols-3 md:divide-x md:divide-hairline">
-          {features.map((f, idx) => {
-            const Icon = f.icon;
-            return (
-              <div
-                key={f.title}
-                className={`px-md py-md md:py-xs ${idx === 0 ? "md:pl-0" : ""} ${
-                  idx === features.length - 1 ? "md:pr-0" : ""
-                }`}
-              >
-                <div className="mb-md inline-flex h-10 w-10 items-center justify-center rounded-md bg-surface-card">
-                  <Icon className="h-5 w-5 text-primary" aria-hidden="true" />
-                </div>
-                <h3 className="mb-sm text-lg font-medium text-ink">{f.title}</h3>
-                <p className="text-base font-normal leading-relaxed text-body">
-                  {f.description}
-                </p>
-              </div>
-            );
-          })}
+        {/* Video Player Container */}
+        <div className="relative overflow-hidden rounded-xl border border-hairline bg-surface-card shadow-2xl">
+          {/* Mock Window Title Bar */}
+          <div className="flex items-center justify-between border-b border-hairline bg-surface-soft px-md py-xs text-xs font-mono text-muted">
+            <div className="flex items-center gap-xs">
+              <span className="h-2.5 w-2.5 rounded-full bg-rose-500/80" />
+              <span className="h-2.5 w-2.5 rounded-full bg-amber-500/80" />
+              <span className="h-2.5 w-2.5 rounded-full bg-emerald-500/80" />
+              <span className="ml-xs text-[11px] text-body">VeriAudit Walkthrough</span>
+            </div>
+            <span className="text-[10px] uppercase tracking-wider text-muted">
+              HD · Excel Add-in Walkthrough
+            </span>
+          </div>
+
+          {/* Video Player Element */}
+          <div className="relative aspect-video w-full bg-surface-dark flex items-center justify-center">
+            <video
+              src={VIDEO_SRC}
+              controls
+              poster="/hero.png"
+              preload="metadata"
+              className="h-full w-full object-cover"
+            >
+              Your browser does not support the video tag.
+            </video>
+          </div>
         </div>
       </div>
     </section>

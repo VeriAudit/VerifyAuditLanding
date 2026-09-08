@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, Sparkles, Play } from "lucide-react";
 
 export function Hero() {
   return (
@@ -47,10 +47,11 @@ export function Hero() {
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
-                href="#features"
-                className="inline-flex h-11 items-center justify-center rounded-md border border-hairline bg-canvas px-lg text-base font-medium text-ink hover:bg-surface-soft"
+                href="#demo-video"
+                className="inline-flex h-11 items-center justify-center gap-xs rounded-md border border-hairline bg-canvas px-lg text-base font-medium text-ink hover:bg-surface-soft"
               >
-                Explore Features
+                <Play className="h-4 w-4 text-primary" aria-hidden="true" />
+                Watch Demo
               </Link>
             </div>
           </div>
