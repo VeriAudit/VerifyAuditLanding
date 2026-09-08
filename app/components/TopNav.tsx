@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { ThemeToggle } from "./ThemeToggle";
-import { SpikeMark } from "./SpikeMark";
 
 const navItems = [
   { label: "About", href: "#about" },
@@ -15,9 +15,16 @@ export function TopNav() {
   return (
     <header className="fixed top-4 inset-x-0 z-50 flex justify-center px-4 pointer-events-none">
       <nav className="pointer-events-auto flex h-14 w-full max-w-4xl items-center justify-between rounded-full border border-hairline bg-canvas/80 px-4 sm:px-6 shadow-[0_8px_32px_-6px_rgba(0,0,0,0.12)] backdrop-blur-xl transition-all">
-        {/* Brand: spike-mark + wordmark */}
+        {/* Brand: logo image (without text) + wordmark */}
         <Link href="/" className="flex items-center gap-2 text-ink hover:opacity-90 transition">
-          <SpikeMark size={18} className="text-primary" />
+          <Image
+            src="/assets/logo.png"
+            alt="VeriAudit logo"
+            width={28}
+            height={28}
+            className="h-7 w-auto object-contain"
+            priority
+          />
           <span className="font-display text-lg tracking-tight font-semibold">VeriAudit</span>
         </Link>
 

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SpikeMark } from "./SpikeMark";
+import Image from "next/image";
 
 const columns = [
   {
@@ -43,7 +43,13 @@ export function Footer() {
       <div className="mx-auto max-w-content px-md py-xxl">
         {/* Brand row */}
         <div className="mb-xxl flex items-center gap-xs text-on-dark">
-          <SpikeMark size={20} className="text-on-dark" />
+          <Image
+            src="/assets/logo.png"
+            alt="VeriAudit logo"
+            width={24}
+            height={24}
+            className="h-6 w-auto object-contain"
+          />
           <span className="font-display text-xl tracking-tight">VeriAudit</span>
         </div>
 
