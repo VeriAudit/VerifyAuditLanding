@@ -44,7 +44,7 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${display.variable} ${body.variable} ${mono.variable}`}
     >
-      <body className="min-h-screen bg-canvas text-ink antialiased selection:bg-[#E8F2EC] selection:text-[#163326]">
+      <body className="relative min-h-screen bg-canvas text-ink antialiased selection:bg-[#E8F2EC] selection:text-[#163326]">
         <ThemeProvider
           attribute="data-theme"
           defaultTheme="system"

@@ -13,7 +13,7 @@ const navItems = [
 
 export function TopNav() {
   return (
-    <header className="fixed top-4 inset-x-0 z-50 flex justify-center px-4 pointer-events-none">
+    <header className="absolute top-4 inset-x-0 z-50 flex justify-center px-4 pointer-events-none">
       <nav className="pointer-events-auto flex h-14 w-full max-w-4xl items-center justify-between rounded-full border border-hairline bg-canvas/80 px-4 sm:px-6 shadow-[0_8px_32px_-6px_rgba(0,0,0,0.12)] backdrop-blur-md backdrop-filter transition-all">
         {/* Brand: logo image (without text) + wordmark */}
         <Link href="/" className="flex items-center gap-2 text-ink hover:opacity-90 transition">
