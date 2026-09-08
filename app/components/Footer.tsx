@@ -22,7 +22,6 @@ const columns = [
   {
     title: "Resources",
     links: [
-      { label: "Docs", href: "#docs" },
       { label: "Sample workbooks", href: "#samples" },
       { label: "Groq API", href: "#groq" },
       { label: "Tesseract", href: "#tesseract" },
