@@ -1,52 +1,29 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
-
-const columns = [
-  {
-    title: "Product",
-    links: [
-      { label: "Overview", href: "#workflow" },
-      { label: "Excel Add-in", href: "#demo-video" },
-      { label: "Pricing & Plans", href: "#pricing" },
-      { label: "Security Architecture", href: "#deterministic-core" },
-    ],
-  },
-  {
-    title: "Capabilities",
-    links: [
-      { label: "Document OCR & Ingestion", href: "#workflow" },
-      { label: "Reconciliation Engine", href: "#workflow" },
-      { label: "Forensic Anomaly Rules", href: "#workflow" },
-      { label: "Working Papers & Memos", href: "#workflow" },
-    ],
-  },
-  {
-    title: "Standards",
-    links: [
-      { label: "ISA 230 Documentation", href: "#deterministic-core" },
-      { label: "ISA 240 Fraud Testing", href: "#deterministic-core" },
-      { label: "ISA 315 / 320 Planning", href: "#deterministic-core" },
-      { label: "Schedule III Lead Schedules", href: "#deterministic-core" },
-    ],
-  },
-  {
-    title: "Company",
-    links: [
-      { label: "About VeriAudit", href: "#about" },
-      { label: "FAQ", href: "#faq" },
-      { label: "Book a Call", href: "mailto:contact@veriaudit.com?subject=VeriAudit%20Inquiry%20%E2%80%94%20Book%20a%20Call" },
-      { label: "Privacy Policy", href: "#privacy" },
-    ],
-  },
-];
+import { ArrowRight, ArrowUp, Copy, Check, Mail, FileSpreadsheet, ShieldCheck } from "lucide-react";
 
 export function Footer() {
+  const [copied, setCopied] = useState(false);
+  const email = "contact@veriaudit.com";
+
+  const handleCopyEmail = () => {
+    navigator.clipboard.writeText(email);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2200);
+  };
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
-    <footer className="bg-[#163326] text-white/70 py-16 sm:py-20 lg:py-24 border-t border-white/10">
+    <footer className="bg-[#163326] text-white/80 py-16 sm:py-20 border-t border-white/10">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.4fr_2.6fr]">
-          {/* Left column: Brand + Tagline + Book a Call */}
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.3fr_2.7fr]">
+          {/* Left Column: Brand + Direct Actions */}
           <div>
             <Link href="/" className="inline-flex items-center gap-2.5 text-white hover:opacity-90 transition">
               <Image
@@ -60,60 +37,203 @@ export function Footer() {
                 VeriAudit
               </span>
             </Link>
-            <p className="mt-4 max-w-sm text-base leading-relaxed text-white/70">
-              Audit-ready evidence, automated reconciliation, and ISA-compliant working papers inside Microsoft Excel. Built for modern assurance teams.
+            <p className="mt-4 max-w-sm text-sm sm:text-base leading-relaxed text-white/75">
+              Automated audit evidence, reconciliation, and ISA-compliant working papers inside Microsoft Excel. Auditors remain in full control.
             </p>
-            <div className="mt-6">
+
+            {/* Direct Interactive Actions */}
+            <div className="mt-6 flex flex-wrap items-center gap-3">
               <a
-                href="mailto:contact@veriaudit.com?subject=VeriAudit%20Inquiry%20%E2%80%94%20Book%20a%20Call"
-                className="inline-flex items-center gap-2 rounded-full bg-emerald-400 px-6 py-3 text-sm font-semibold text-[#163326] hover:bg-emerald-300 shadow-md hover:shadow-lg transition-all"
+                href="mailto:contact@veriaudit.com?subject=VeriAudit%20Product%20Consultation%20%E2%80%94%20Book%20a%20Call"
+                className="inline-flex items-center gap-2 rounded-full bg-emerald-400 px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#163326] hover:bg-emerald-300 shadow-md transition-all"
               >
                 <span>Book a call</span>
-                <ArrowRight size={16} />
+                <ArrowRight size={14} />
               </a>
+
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-4 py-2.5 text-xs font-medium text-white hover:bg-white/15 transition-all"
+                aria-label="Copy contact email"
+              >
+                {copied ? (
+                  <>
+                    <Check size={13} className="text-emerald-300" />
+                    <span className="text-emerald-300">Email Copied!</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy size={13} />
+                    <span>Copy Email</span>
+                  </>
+                )}
+              </button>
+            </div>
+
+            <div className="mt-6 flex items-center gap-2 text-xs text-white/60">
+              <ShieldCheck size={14} className="text-emerald-400 shrink-0" />
+              <span>Zero cloud data leakage · 100% local OCR execution</span>
             </div>
           </div>
 
-          {/* Right column: 4-col links */}
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
-            {columns.map((col) => (
-              <div key={col.title}>
-                <h4 className="text-sm font-semibold uppercase tracking-wider text-white">
-                  {col.title}
-                </h4>
-                <ul className="mt-4 flex flex-col gap-2.5">
-                  {col.links.map((link) => (
-                    <li key={link.label}>
-                      <Link
-                        href={link.href}
-                        className="text-sm text-white/60 transition-colors duration-150 hover:text-white"
-                      >
-                        {link.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+          {/* Right Column: 3 Actionable, Working Link Columns */}
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-3">
+            {/* Column 1: Page Navigation */}
+            <div>
+              <h4 className="text-xs font-mono font-bold uppercase tracking-[0.16em] text-emerald-300">
+                Navigation
+              </h4>
+              <ul className="mt-4 flex flex-col gap-2.5 text-sm">
+                <li>
+                  <Link href="#features" className="text-white/70 hover:text-white transition-colors">
+                    5 Capability Groups
+                  </Link>
+                </li>
+                <li>
+                  <Link href="#demo-video" className="text-white/70 hover:text-white transition-colors">
+                    Windows Walkthrough Demo
+                  </Link>
+                </li>
+                <li>
+                  <Link href="#source-to-opinion" className="text-white/70 hover:text-white transition-colors">
+                    Source → Opinion Flow
+                  </Link>
+                </li>
+                <li>
+                  <Link href="#standards" className="text-white/70 hover:text-white transition-colors">
+                    18-ISA Standards Matrix
+                  </Link>
+                </li>
+                <li>
+                  <Link href="#pricing" className="text-white/70 hover:text-white transition-colors">
+                    Annual Plans & Pricing
+                  </Link>
+                </li>
+                <li>
+                  <Link href="#faq" className="text-white/70 hover:text-white transition-colors">
+                    Audit Team FAQ
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            {/* Column 2: Audit Resources & Inquiries */}
+            <div>
+              <h4 className="text-xs font-mono font-bold uppercase tracking-[0.16em] text-emerald-300">
+                Audit Resources
+              </h4>
+              <ul className="mt-4 flex flex-col gap-2.5 text-sm">
+                <li>
+                  <a
+                    href="mailto:contact@veriaudit.com?subject=Request%20Sample%20Excel%20Workbook%20(Schedule%20III)"
+                    className="text-white/70 hover:text-white transition-colors inline-flex items-center gap-1.5"
+                  >
+                    <span>Sample Workbook (XLSX)</span>
+                    <span className="text-[10px] font-mono rounded bg-white/10 px-1.5 py-0.5 text-emerald-300">Request</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="mailto:contact@veriaudit.com?subject=Request%20ICAP%20Deterministic%20Methodology%20Memo"
+                    className="text-white/70 hover:text-white transition-colors"
+                  >
+                    ICAP Methodology Memo
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="mailto:contact@veriaudit.com?subject=Local%20OCR%20Security%20Architecture%20Pack"
+                    className="text-white/70 hover:text-white transition-colors"
+                  >
+                    Security Architecture Pack
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="mailto:contact@veriaudit.com?subject=Pakistani%20WHT%20Section%20153%20Catalog%20Rules"
+                    className="text-white/70 hover:text-white transition-colors"
+                  >
+                    Section 153 WHT Catalog
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="mailto:contact@veriaudit.com?subject=Request%20FBR%20IRIS%20CPR%20Parser%20Spec"
+                    className="text-white/70 hover:text-white transition-colors"
+                  >
+                    FBR IRIS CPR Specs
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            {/* Column 3: Firm Engagement */}
+            <div>
+              <h4 className="text-xs font-mono font-bold uppercase tracking-[0.16em] text-emerald-300">
+                Firm Consultation
+              </h4>
+              <ul className="mt-4 flex flex-col gap-2.5 text-sm">
+                <li>
+                  <a
+                    href="mailto:contact@veriaudit.com?subject=Schedule%20Partner-Level%20Walkthrough"
+                    className="text-white/70 hover:text-white transition-colors"
+                  >
+                    Partner Walkthrough
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="mailto:contact@veriaudit.com?subject=Multi-Partner%20Firm%20Volume%20Licensing"
+                    className="text-white/70 hover:text-white transition-colors"
+                  >
+                    Volume Pooled Licensing
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="mailto:contact@veriaudit.com?subject=Office%20Add-in%20Deployment%20Support"
+                    className="text-white/70 hover:text-white transition-colors"
+                  >
+                    Add-in Manifest Setup
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="mailto:contact@veriaudit.com?subject=Custom%20Working%20Paper%20Template%20Integration"
+                    className="text-white/70 hover:text-white transition-colors"
+                  >
+                    Custom Working Papers
+                  </a>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
 
-        {/* Bottom bar */}
+        {/* Bottom Bar with Status & Back to Top */}
         <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-white/50 sm:flex-row">
-          <p>© {new Date().getFullYear()} VeriAudit. All rights reserved.</p>
-          <div className="flex items-center gap-6">
-            <Link href="#privacy" className="transition-colors hover:text-white">
-              Privacy
-            </Link>
-            <Link href="#terms" className="transition-colors hover:text-white">
-              Terms
-            </Link>
-            <Link href="#cookies" className="transition-colors hover:text-white">
-              Cookies
-            </Link>
-            <span className="font-mono text-white/40">
-              Karachi · Lahore · Islamabad
+          <div className="flex flex-wrap items-center gap-3 text-center sm:text-left">
+            <span>© {new Date().getFullYear()} VeriAudit. Built for Pakistani assurance practices.</span>
+            <span className="hidden sm:inline" aria-hidden="true">·</span>
+            <span className="font-mono text-white/40">Karachi · Lahore · Islamabad</span>
+          </div>
+
+          <div className="flex items-center gap-4">
+            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-emerald-300 bg-emerald-950/60 px-2.5 py-1 rounded-full border border-emerald-500/20">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              ExcelApi 1.3+ Verified
             </span>
+
+            <button
+              type="button"
+              onClick={scrollToTop}
+              className="inline-flex items-center gap-1 rounded-full border border-white/15 px-3 py-1 text-xs text-white/70 hover:bg-white/10 hover:text-white transition-all"
+              aria-label="Scroll back to top"
+            >
+              <span>Top</span>
+              <ArrowUp size={12} />
+            </button>
           </div>
         </div>
       </div>
