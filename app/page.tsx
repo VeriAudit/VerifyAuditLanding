@@ -1,4 +1,5 @@
 import { Hero } from "./components/Hero";
+import { About } from "./components/About";
 import { Features } from "./components/Features";
 import { SourceToOpinion } from "./components/SourceToOpinion";
 import { DeterministicCore } from "./components/DeterministicCore";
@@ -9,6 +10,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <About />
       <Features />
       <SourceToOpinion />
       <DeterministicCore />

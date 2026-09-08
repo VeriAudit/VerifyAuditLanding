@@ -3,6 +3,7 @@ import { ThemeToggle } from "./ThemeToggle";
 import { SpikeMark } from "./SpikeMark";
 
 const navItems = [
+  { label: "About", href: "#about" },
   { label: "Product", href: "#product" },
   { label: "Use Cases", href: "#use-cases" },
   { label: "Pricing", href: "#pricing" },
