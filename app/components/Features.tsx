@@ -1,3 +1,7 @@
+"use client";
+
+import React from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import {
   Upload,
   Sparkles,
@@ -5,111 +9,127 @@ import {
   ShieldAlert,
   FileSpreadsheet,
   Check,
+  FileText,
+  CheckCircle2,
+  AlertCircle,
+  Database,
 } from "lucide-react";
 
-const workflowSteps = [
-  {
-    step: "01",
-    icon: Upload,
-    title: "Import documents",
-    description:
-      "PDF, JPG, PNG or XLSX. Drop them in, tag with a document type — bank statement, invoice, WHT challan, other — and VeriAudit handles the rest.",
-  },
-  {
-    step: "02",
-    icon: Sparkles,
-    title: "Extract structured data",
-    description:
-      "Two-stage pipeline: local Tesseract OCR for scanned pages, Groq LLM for typed fields. Bank statements and invoices parse into clean, audit-ready rows.",
-  },
-  {
-    step: "03",
-    icon: ArrowLeftRight,
-    title: "Auto-match & reconcile",
-    description:
-      "Multi-tier scoring engine matching transactions across Exact (100%), WHT-adjusted (95%), fuzzy narrations, and 1:N / N:1 splits with manual override.",
-  },
-  {
-    step: "04",
-    icon: ShieldAlert,
-    title: "Forensic anomaly detection",
-    description:
-      "7 automated forensic scanners: duplicate checks, Benford's Law distribution, round-number bias, Section 153 WHT rules, ATL non-filer status, and Z-scores.",
-  },
-  {
-    step: "05",
-    icon: FileSpreadsheet,
-    title: "Working papers & memos",
-    description:
-      "In-Excel dynamic KPI dashboard, ISA-compliant Schedule III lead schedules, and executive exception memos ready for partner sign-off.",
-  },
-];
+function useViewportHeight() {
+  const [h, setH] = React.useState(900);
+  React.useEffect(() => {
+    const update = () => setH(window.innerHeight);
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
+  return h;
+}
 
-const featureGroups = [
+function stackY(a: number, i: number, n: number, E: number, C: number, gap: number) {
+  const yActive = -((n - 1 - 2 * a) * (C + gap)) / 2;
+  let offset = 0;
+  if (i > a) {
+    const k = i - a;
+    offset = E / 2 + ((2 * k - 1) * C) / 2 + k * gap;
+  } else if (i < a) {
+    const k = a - i;
+    offset = -(E / 2 + ((2 * k - 1) * C) / 2 + k * gap);
+  }
+  return yActive + offset;
+}
+
+// 5 Group Cards with 5 distinct, aesthetically unified colors matching the fintech/editorial palette
+const cards = [
   {
-    num: "01",
-    tag: "Document Extraction & Library",
-    title: "DROP IN VOUCHERS. WE DO THE REST.",
-    desc: "Ingest commercial bank statements (HBL, Meezan, MCB), multi-page vendor invoices, and withholding tax challans in PDF, JPG, PNG, or XLSX. Indexed straight into hidden audit worksheets.",
-    features: [
-      "Subprocess isolation with Poppler 200 DPI rendering",
-      "Drag-and-drop batch queue with per-file status machine",
-      "Zero cloud upload — OCR runs locally on your workstation",
-      "Automatic temporary directory scrubbing after extraction",
-    ],
-    isDark: false,
+    bg: "#CDE3D5", // Soft sage / fresh mint
+    text: "#143522",
+    badgeBg: "rgba(20, 53, 34, 0.12)",
+    label: "Group 01 · Ingestion & Library",
+    title: "DROP IN CLIENT VOUCHERS.",
+    body: "Drop in commercial bank statements, invoices, and withholding tax challans in PDF, JPG, PNG, or XLSX. Automatic 200 DPI subprocess OCR with zero cloud upload.",
+    mock: {
+      title: "Document Ingestion Queue",
+      badge: "Local OCR Running",
+      rows: [
+        { label: "HBL_Bank_Statement.pdf", status: "1,420 rows parsed", ok: true },
+        { label: "Vendor_Invoices_Batch.pdf", status: "200 DPI OCR verified", ok: true },
+        { label: "FBR_WHT_Challan_CPR.pdf", status: "Section 153 verified", ok: true },
+      ],
+      footer: "Zero cloud upload · Runs 100% locally",
+    },
   },
   {
-    num: "02",
-    tag: "Dual Extraction Engine",
-    title: "TESSERACT 5.X OCR MEETS LLM PARSING.",
-    desc: "Dual-pipeline intelligence: local Tesseract extracts text with bounded concurrency and 60-second hard timeouts, while Groq LLM parses typed fields, CPR numbers, NTNs, and sales tax splits.",
-    features: [
-      "Deterministic local OCR fallback on network timeouts",
-      "FBR IRIS and 26AS-equivalent CPR/NTN validation",
-      "Line item gross, net, and WHT deduction itemization",
-      "Immutable extraction audit trail metadata",
-    ],
-    isDark: false,
+    bg: "#E3DDD3", // Warm sandstone / editorial cream
+    text: "#22201C",
+    badgeBg: "rgba(34, 32, 28, 0.12)",
+    label: "Group 02 · Dual Extraction",
+    title: "LOCAL OCR MEETS GROQ LLM.",
+    body: "Two-stage pipeline: local Tesseract 5.x extracts text with bounded concurrency and 60s hard timeouts, while Groq LLM parses typed fields, CPR numbers, NTNs, and sales tax splits.",
+    mock: {
+      title: "Extracted Voucher #INV-8842",
+      badge: "Tesseract 5.x + LLM",
+      rows: [
+        { label: "Vendor NTN / CPR", status: "1428570-3 (Valid)", ok: true },
+        { label: "Gross Amount", status: "₨ 1,250,000", ok: true },
+        { label: "Section 153 WHT (4%)", status: "₨ 50,000 deducted", ok: true },
+      ],
+      footer: "Deterministic field extraction · No hallucinations",
+    },
   },
   {
-    num: "03",
-    tag: "Reconciliation & Auto-Match",
-    title: "FOUR-TIER AUTO-MATCHING WITH TAX SETTLEMENT.",
-    desc: "Reconcile thousands of transactions in seconds. Scores matches across Tier 1 (Exact 100%), Tier 2 (WHT Adjusted 95%), Tier 3 (Fuzzy Descriptions), and Tier 4 (Suggested Pairs), with 1:N and N:1 splits.",
-    features: [
-      "Section 153 withholding tax deduction arithmetic (Goods 4%, Services 8%)",
-      "1:1, 1:N partial payments, and N:1 batch settlements",
-      "Interactive side-by-side human-in-the-loop modal dialog",
-      "Permanent Manual Link Log with non-repudiation timestamps",
-    ],
-    isDark: true, // Deep green highlight card creating LumenPath contrast rhythm!
+    bg: "#163326", // Deep forest green — dark contrast rhythm
+    text: "#FFFFFF",
+    badgeBg: "rgba(255, 255, 255, 0.16)",
+    label: "Group 03 · Reconciliation",
+    title: "FOUR-TIER AUTO-MATCHING.",
+    body: "Auto-matches records across Exact (100%), WHT-adjusted (95%), fuzzy narrations, and suggested pairs, with 1:N / N:1 splits and immutable timestamped link logs.",
+    mock: {
+      title: "Auto-Match Engine (GL vs Bank)",
+      badge: "Tier 1: 100% Exact",
+      rows: [
+        { label: "Bank Tx #9940 ↔ Ledger #412", status: "₨ 1,200,000", ok: true },
+        { label: "Statutory Tax Settlement", status: "WHT ₨ 50k accounted", ok: true },
+        { label: "Variance Check", status: "₨ 0.00 difference", ok: true },
+      ],
+      footer: "1:1 & 1:N partial settlements supported",
+    },
   },
   {
-    num: "04",
-    tag: "Forensic Anomaly Detection",
-    title: "7 AUTOMATED FORENSIC AUDIT SCANNERS.",
-    desc: "Catch anomalies humans miss under tight audit deadlines: duplicate invoices, Benford's Law distribution, round-number cognitive bias, Section 153 non-compliance, ATL non-filer penalties, and Z-score outliers.",
-    features: [
-      "R-DUP-01 duplicate numbers, amounts, and dates",
-      "R-BEN-02 Benford's Law first-digit non-conformity",
-      "R-ATL-05 Tenth Schedule double-rate penalty detector",
-      "R-OUT-07 statistical outlier detection (z > 2.5)",
-    ],
-    isDark: false,
+    bg: "#E8DFD0", // Warm buff / regulatory parchment
+    text: "#25211B",
+    badgeBg: "rgba(37, 33, 27, 0.12)",
+    label: "Group 04 · Forensic Anomaly Rules",
+    title: "7 FORENSIC AUDIT SCANNERS.",
+    body: "Automated audit rules catch what human sampling misses: Benford's Law distribution (R-BEN-02), duplicate invoices, round numbers, Section 153 non-compliance, ATL non-filer double penalties, and Z-scores.",
+    mock: {
+      title: "Forensic Anomaly Scanner",
+      badge: "7 Tests Executed",
+      rows: [
+        { label: "R-BEN-02 Benford's Law", status: "Conformity 98.6% (Pass)", ok: true },
+        { label: "R-DUP-01 Duplicate Detection", status: "0 duplicates found", ok: true },
+        { label: "R-ATL-05 Active Taxpayer List", status: "Active filer status", ok: true },
+      ],
+      footer: "Section 153 & Tenth Schedule compliance",
+    },
   },
   {
-    num: "05",
-    tag: "Review Dashboard & Workpapers",
-    title: "AUDIT-READY PAPERS BEFORE KICKOFF ENDS.",
-    desc: "Live dynamic KPI cards written to your active workbook: Total Audit Exposure, Coverage %, Open Liability, and Risk Score. Exports ISA-compliant lead schedules and executive memos ready for partner sign-off.",
-    features: [
-      "In-Excel dynamic KPI dashboard with conditional formatting",
-      "Executive Exception Memorandum formatted multi-page PDF export",
-      "Landscape Workpaper Exporter with MATCH/HIGH status bars",
-      "Cryptographic SHA-256 data fingerprinting and provenance",
-    ],
-    isDark: false,
+    bg: "#CCE4DD", // Soft analytical sea-glass / precision teal
+    text: "#10332A",
+    badgeBg: "rgba(16, 51, 42, 0.12)",
+    label: "Group 05 · Reporting & Workpapers",
+    title: "AUDIT PAPERS INSIDE EXCEL.",
+    body: "Dynamic in-Excel review dashboards, ISA-compliant Schedule III lead schedules, and executive exception memos ready for partner sign-off.",
+    mock: {
+      title: "Review Dashboard (Excel Task Pane)",
+      badge: "ISA 700 Ready",
+      rows: [
+        { label: "Audit Ledger Coverage", status: "99.4% verified", ok: true },
+        { label: "Total Exposure Identified", status: "₨ 420.5M checked", ok: true },
+        { label: "Schedule III Lead Schedules", status: "Generated in workbook", ok: true },
+      ],
+      footer: "Cryptographic SHA-256 data fingerprint",
+    },
   },
 ];
 
@@ -117,133 +137,63 @@ const featureGroups = [
 const VIDEO_SRC = "/demo.mp4";
 
 export function Features() {
+  const ref = React.useRef<HTMLElement>(null);
+  const viewport = useViewportHeight();
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start start", "end end"],
+  });
+
+  const active = useTransform(scrollYProgress, [0, 1], [0, cards.length - 1]);
+  const gap = 12;
+  const E = Math.min(520, Math.max(380, viewport * 0.65));
+  const C = 82;
+
   return (
-    <section id="workflow" className="bg-canvas border-b border-hairline py-section scroll-mt-12">
-      <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
-        {/* Section Header: Getting there, made easy */}
-        <div className="mb-14 max-w-3xl">
-          <span className="mb-sm inline-block font-mono text-xs uppercase tracking-[0.2em] font-bold text-primary">
-            Why VeriAudit
-          </span>
-          <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl text-ink font-normal leading-[1.05] tracking-tight">
-            getting there, made easy.
-          </h2>
-          <p className="mt-4 text-base sm:text-lg leading-relaxed text-body max-w-2xl">
-            Five integrated modules that take your assurance engagement from messy client folders to an ISA-compliant working paper.
-          </p>
+    <>
+      {/* Stacked Cards Section (LumenPath Getting There Made Easy) */}
+      <section
+        id="features"
+        ref={ref}
+        className="relative scroll-mt-24"
+        style={{ height: `${cards.length * 100}vh`, background: "var(--canvas)" }}
+      >
+        <div className="pt-24 sm:pt-32">
+          <div className="mx-auto w-full max-w-[1400px] px-5 sm:px-8">
+            <span className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-primary">
+              Why VeriAudit
+            </span>
+            <h2 className="font-display mt-3 text-4xl sm:text-5xl lg:text-6xl font-normal uppercase leading-[1.05] tracking-tight text-ink">
+              getting there, made easy
+            </h2>
+            <p className="mt-3 text-base sm:text-lg text-muted max-w-xl">
+              Five integrated capability groups that take your engagement from raw vouchers to locked, ISA-compliant working papers.
+            </p>
+          </div>
         </div>
 
-        {/* 5 columns summary divided by vertical hairlines (Recreated from screenshot) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 divide-y md:divide-y-0 md:gap-y-8 lg:divide-x divide-hairline border-y border-hairline py-md md:py-lg bg-surface-card/40 rounded-xl mb-16">
-          {workflowSteps.map((step, idx) => {
-            const Icon = step.icon;
-            return (
-              <div
-                key={step.title}
-                className={`py-6 md:py-4 lg:py-2 ${
-                  idx === 0
-                    ? "lg:pl-4 lg:pr-6"
-                    : idx === workflowSteps.length - 1
-                    ? "lg:pl-6 lg:pr-4"
-                    : "lg:px-6"
-                } ${idx % 2 === 1 ? "md:pl-6" : ""}`}
-              >
-                {/* Icon Container matching the screenshot */}
-                <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#E8F2EC] dark:bg-emerald-950/50 border border-emerald-800/15 dark:border-emerald-500/20">
-                  <Icon className="h-5 w-5 text-[#217346] dark:text-emerald-400" strokeWidth={1.8} aria-hidden="true" />
-                </div>
-
-                <div className="mb-1 font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
-                  Step {step.step}
-                </div>
-                <h3 className="mb-2 text-base font-semibold text-ink tracking-tight">
-                  {step.title}
-                </h3>
-                <p className="text-xs sm:text-sm leading-relaxed text-muted">
-                  {step.description}
-                </p>
-              </div>
-            );
-          })}
+        {/* Sticky viewport container */}
+        <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-center">
+          <div className="relative mx-auto h-[560px] w-full max-w-4xl px-4 sm:px-6">
+            {cards.map((card, i) => (
+              <StackFeatureCard
+                key={card.title}
+                card={card}
+                index={i}
+                total={cards.length}
+                active={active}
+                E={E}
+                C={C}
+                gap={gap}
+              />
+            ))}
+          </div>
         </div>
+      </section>
 
-        {/* Detailed 5 Group Feature Cards with LumenPath contrast rhythm */}
-        <div className="space-y-6">
-          {featureGroups.map((group) => (
-            <div
-              key={group.num}
-              className={`rounded-2xl border p-6 sm:p-8 lg:p-10 transition-shadow duration-200 hover:shadow-lg ${
-                group.isDark
-                  ? "bg-[#163326] text-white border-white/10 shadow-xl"
-                  : "bg-surface-card text-ink border-hairline shadow-sm"
-              }`}
-            >
-              <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-8 items-start">
-                <div>
-                  <div className="flex items-center gap-3">
-                    <span
-                      className={`inline-flex items-center justify-center rounded-full px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider ${
-                        group.isDark
-                          ? "bg-emerald-400/20 text-emerald-300 border border-emerald-400/30"
-                          : "bg-green-tint text-primary border border-primary/20"
-                      }`}
-                    >
-                      Group {group.num} · {group.tag}
-                    </span>
-                  </div>
-                  <h3
-                    className={`font-display mt-4 text-2xl sm:text-3xl font-normal tracking-tight leading-tight ${
-                      group.isDark ? "text-white" : "text-ink"
-                    }`}
-                  >
-                    {group.title}
-                  </h3>
-                  <p
-                    className={`mt-3 text-sm sm:text-base leading-relaxed ${
-                      group.isDark ? "text-white/80" : "text-body"
-                    }`}
-                  >
-                    {group.desc}
-                  </p>
-                </div>
-
-                <div>
-                  <h4
-                    className={`text-xs font-mono font-bold uppercase tracking-[0.16em] mb-4 ${
-                      group.isDark ? "text-emerald-300" : "text-muted"
-                    }`}
-                  >
-                    Technical Specifications
-                  </h4>
-                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {group.features.map((feat) => (
-                      <li
-                        key={feat}
-                        className={`flex items-start gap-2.5 text-xs sm:text-sm ${
-                          group.isDark ? "text-white/90" : "text-ink"
-                        }`}
-                      >
-                        <span
-                          className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full ${
-                            group.isDark
-                              ? "bg-emerald-400/20 text-emerald-300"
-                              : "bg-green-tint text-primary"
-                          }`}
-                        >
-                          <Check size={11} strokeWidth={3} />
-                        </span>
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Video Player Section with Windows title bar */}
-        <div id="demo-video" className="mt-20 md:mt-28 scroll-mt-24">
+      {/* Windows Walkthrough Video Player Section */}
+      <section id="demo-video" className="bg-canvas border-b border-hairline py-24 sm:py-32 scroll-mt-12">
+        <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
           <div className="mb-8 max-w-2xl">
             <span className="mb-sm inline-block font-mono text-xs uppercase tracking-[0.18em] font-bold text-primary">
               Product Walkthrough
@@ -330,7 +280,153 @@ export function Features() {
             </div>
           </div>
         </div>
+      </section>
+    </>
+  );
+}
+
+function StackFeatureCard({
+  card,
+  index,
+  total,
+  active,
+  E,
+  C,
+  gap,
+}: {
+  card: {
+    bg: string;
+    text: string;
+    badgeBg: string;
+    label: string;
+    title: string;
+    body: string;
+    mock: {
+      title: string;
+      badge: string;
+      rows: { label: string; status: string; ok: boolean }[];
+      footer: string;
+    };
+  };
+  index: number;
+  total: number;
+  active: any;
+  E: number;
+  C: number;
+  gap: number;
+}) {
+  const yCenters = React.useMemo(
+    () => [0, 1, 2, 3, 4].map((a) => stackY(a, index, total, E, C, gap)),
+    [index, total, E, C, gap],
+  );
+  const hValues = React.useMemo(
+    () => [0, 1, 2, 3, 4].map((a) => (a === index ? E : C)),
+    [index, E, C],
+  );
+
+  const yCenter = useTransform(active, [0, 1, 2, 3, 4], yCenters);
+  const h = useTransform(active, [0, 1, 2, 3, 4], hValues);
+  const yTop = useTransform([yCenter, h], ([yc, hv]) => (yc as number) - (hv as number) / 2);
+
+  const progress = useTransform(h, [C, E], [0, 1]);
+  const zIndex = useTransform(active, (v: number) => total - Math.round(Math.abs(v - index)));
+  const titleScale = useTransform(progress, [0, 1], [0.82, 1]);
+  const bodyOpacity = useTransform(progress, [0, 1], [0, 1]);
+  const bodyY = useTransform(progress, [0, 1], [10, 0]);
+  const bodyDisplay = useTransform(progress, (p) => (p > 0.02 ? "block" : "none"));
+  const mockOpacity = useTransform(progress, [0, 1], [0, 1]);
+  const mockX = useTransform(progress, [0, 1], [16, 0]);
+  const mockScale = useTransform(progress, [0, 1], [0.94, 1]);
+  const mockDisplay = useTransform(progress, (p) => (p > 0.02 ? "block" : "none"));
+
+  return (
+    <motion.div
+      className="absolute left-1/2 top-1/2 w-full max-w-4xl overflow-hidden rounded-[2rem] shadow-md border border-black/5"
+      style={{
+        x: "-50%",
+        y: yTop,
+        height: h,
+        background: card.bg,
+        color: card.text,
+        zIndex,
+      }}
+    >
+      <div className="flex h-full w-full flex-col items-center justify-center p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
+        {/* Left side: narrative */}
+        <div className="flex flex-1 flex-col items-center lg:items-start text-center lg:text-left">
+          <span
+            className="w-fit rounded-full px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.14em]"
+            style={{
+              background: card.badgeBg,
+              color: card.text,
+            }}
+          >
+            {card.label}
+          </span>
+
+          <motion.h3
+            className="font-display mt-2 origin-center text-[clamp(24px,3.8vw,42px)] font-normal uppercase leading-[1.08] tracking-tight lg:origin-left"
+            style={{ color: card.text, scale: titleScale }}
+          >
+            {card.title}
+          </motion.h3>
+
+          <motion.p
+            className="mt-3 max-w-md text-sm sm:text-base leading-relaxed opacity-90"
+            style={{
+              display: bodyDisplay,
+              opacity: bodyOpacity,
+              y: bodyY,
+              color: card.text,
+            }}
+          >
+            {card.body}
+          </motion.p>
+        </div>
+
+        {/* Right side: Mockup Card */}
+        <motion.div
+          className="flex-shrink-0 mt-4 lg:mt-0 w-full sm:w-[320px] lg:w-[360px]"
+          style={{
+            display: mockDisplay,
+            opacity: mockOpacity,
+            x: mockX,
+            scale: mockScale,
+          }}
+        >
+          <div className="overflow-hidden rounded-2xl bg-white/90 dark:bg-black/40 p-4 sm:p-5 shadow-lg backdrop-blur-sm border border-black/5 dark:border-white/10 text-ink dark:text-canvas">
+            <div className="flex items-center justify-between border-b border-black/5 dark:border-white/10 pb-3">
+              <span className="font-mono text-xs font-bold uppercase tracking-wider text-muted">
+                {card.mock.title}
+              </span>
+              <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
+                {card.mock.badge}
+              </span>
+            </div>
+
+            <div className="mt-3 space-y-2.5">
+              {card.mock.rows.map((row) => (
+                <div
+                  key={row.label}
+                  className="flex items-center justify-between rounded-lg bg-black/5 dark:bg-white/5 px-3 py-2 text-xs"
+                >
+                  <span className="font-medium text-ink/90 dark:text-canvas/90 truncate max-w-[180px]">
+                    {row.label}
+                  </span>
+                  <div className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-mono text-[11px] font-medium shrink-0">
+                    <Check size={12} strokeWidth={2.5} />
+                    <span>{row.status}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-3.5 pt-2.5 border-t border-black/5 dark:border-white/10 text-center font-mono text-[10px] uppercase tracking-wider text-muted">
+              {card.mock.footer}
+            </div>
+          </div>
+        </motion.div>
       </div>
-    </section>
+    </motion.div>
   );
 }

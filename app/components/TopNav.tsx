@@ -5,8 +5,7 @@ import Image from "next/image";
 import { ThemeToggle } from "./ThemeToggle";
 
 const navItems = [
-  { label: "About", href: "#about" },
-  { label: "Workflow", href: "#workflow" },
+  { label: "Features", href: "#features" },
   { label: "Standards", href: "#standards" },
   { label: "Pricing", href: "#pricing" },
   { label: "FAQ", href: "#faq" },

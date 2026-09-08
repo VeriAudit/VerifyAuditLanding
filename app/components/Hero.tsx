@@ -33,8 +33,8 @@ export function Hero() {
               </span>
             </h1>
 
-            <p className="mt-lg max-w-md text-base sm:text-lg leading-relaxed text-body">
-              VeriAudit automates document extraction, ledger reconciliation, and ISA-compliant working papers — built right into Microsoft Excel.
+            <p className="mt-lg max-w-lg text-base sm:text-lg leading-relaxed text-body">
+              Veri Audit helps audit firms and finance teams review large volumes of financial data faster. It extracts information from invoices and documents, reconciles transactions, detects anomalies, applies audit rules, and integrates with Excel. Auditors remain in control by reviewing and verifying data.
             </p>
 
             <div className="mt-xl flex flex-wrap items-center gap-md">
@@ -55,24 +55,17 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Right column — product screenshot tilted with deep desk shadow */}
+          {/* Right column — product screenshot straight with deep shadow */}
           <div className="relative pt-4 lg:pt-0">
-            <div className="relative transition-transform duration-500 ease-out hover:rotate-0 lg:rotate-3">
-              <div className="overflow-hidden rounded-xl border border-hairline bg-surface-card p-1.5 shadow-[0_24px_80px_rgba(0,0,0,0.16)] ring-1 ring-black/5">
-                <Image
-                  src="/hero.png"
-                  alt="VeriAudit running inside Microsoft Excel, showing the Validation Summary donut and Dashboard KPIs"
-                  width={1536}
-                  height={1024}
-                  priority
-                  className="h-auto w-full rounded-lg object-cover"
-                />
-              </div>
-              {/* Desk depth badge */}
-              <div className="absolute -bottom-4 -left-4 hidden sm:flex items-center gap-2 rounded-full border border-hairline bg-surface-card px-4 py-2 shadow-lg backdrop-blur-sm">
-                <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span className="text-xs font-mono font-medium text-ink">ExcelApi 1.3+ Active</span>
-              </div>
+            <div className="overflow-hidden rounded-xl border border-hairline bg-surface-card p-1.5 shadow-[0_24px_80px_rgba(0,0,0,0.14)] ring-1 ring-black/5">
+              <Image
+                src="/hero.png"
+                alt="VeriAudit running inside Microsoft Excel, showing the Validation Summary donut and Dashboard KPIs"
+                width={1536}
+                height={1024}
+                priority
+                className="h-auto w-full rounded-lg object-cover"
+              />
             </div>
           </div>
         </div>
