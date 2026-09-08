@@ -17,7 +17,7 @@ export function Hero() {
         }}
       />
 
-      <div className="relative mx-auto max-w-content px-md py-section">
+      <div className="relative mx-auto max-w-content px-md pt-32 pb-section">
         <div className="grid items-start gap-xl lg:grid-cols-2">
           {/* Left column — editorial headline + CTAs */}
           <div className="max-w-xl">

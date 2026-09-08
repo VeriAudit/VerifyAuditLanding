@@ -1,31 +1,33 @@
+"use client";
+
 import Link from "next/link";
 import { ThemeToggle } from "./ThemeToggle";
 import { SpikeMark } from "./SpikeMark";
 
 const navItems = [
   { label: "About", href: "#about" },
-  { label: "Product", href: "#product" },
+  { label: "Product", href: "#demo-video" },
   { label: "Pricing", href: "#pricing" },
-  { label: "Contact", href: "#contact" },
+  { label: "Contact & FAQ", href: "#contact" },
 ];
 
 export function TopNav() {
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-hairline bg-canvas/85 backdrop-blur-md">
-      <nav className="mx-auto flex h-16 max-w-content items-center justify-between px-md">
+    <header className="fixed top-4 inset-x-0 z-50 flex justify-center px-4 pointer-events-none">
+      <nav className="pointer-events-auto flex h-14 w-full max-w-4xl items-center justify-between rounded-full border border-hairline bg-canvas/80 px-4 sm:px-6 shadow-[0_8px_32px_-6px_rgba(0,0,0,0.12)] backdrop-blur-xl transition-all">
         {/* Brand: spike-mark + wordmark */}
-        <Link href="/" className="flex items-center gap-xs text-ink">
-          <SpikeMark size={18} className="text-ink" />
-          <span className="font-display text-xl tracking-tight">VeriAudit</span>
+        <Link href="/" className="flex items-center gap-2 text-ink hover:opacity-90 transition">
+          <SpikeMark size={18} className="text-primary" />
+          <span className="font-display text-lg tracking-tight font-semibold">VeriAudit</span>
         </Link>
 
-        {/* Center nav (desktop) */}
-        <ul className="hidden items-center gap-xl md:flex">
+        {/* Center navigation */}
+        <ul className="hidden items-center gap-1 sm:flex">
           {navItems.map((item) => (
             <li key={item.href}>
               <Link
                 href={item.href}
-                className="text-sm font-medium text-body hover:text-ink"
+                className="rounded-full px-3 py-1 text-xs font-medium text-body hover:bg-surface-soft hover:text-ink transition"
               >
                 {item.label}
               </Link>
@@ -33,17 +35,11 @@ export function TopNav() {
           ))}
         </ul>
 
-        {/* Right cluster: sign in, primary CTA, theme toggle */}
-        <div className="flex items-center gap-md">
+        {/* Right cluster: primary CTA + theme toggle */}
+        <div className="flex items-center gap-2">
           <Link
-            href="#signin"
-            className="hidden text-sm font-medium text-body hover:text-ink sm:inline-block"
-          >
-            Sign in
-          </Link>
-          <Link
-            href="#download"
-            className="inline-flex h-10 items-center justify-center rounded-md bg-primary px-md text-sm font-medium text-on-primary hover:bg-primary-active"
+            href="#pricing"
+            className="inline-flex h-8 items-center justify-center rounded-full bg-primary px-3.5 text-xs font-medium text-on-primary hover:bg-primary-active shadow-sm transition"
           >
             Try VeriAudit
           </Link>
