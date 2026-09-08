@@ -1,130 +1,141 @@
+import { ArrowRight, Database, Cpu, FileCheck } from "lucide-react";
+
 const inputs = [
-  { n: "01", label: "Ledger", detail: "Tally, Zoho, SAP, Excel" },
-  { n: "02", label: "Banking", detail: "Bank statements · HBL, UBL, MCB" },
-  { n: "03", label: "Tax Portals", detail: "FBR IRIS · 26AS-equivalent" },
+  { n: "01", label: "Ledger", detail: "Tally, Zoho, SAP, Oracle & Excel" },
+  { n: "02", label: "Banking", detail: "Bank statements · HBL, UBL, MCB, Meezan" },
+  { n: "03", label: "Tax Portals", detail: "FBR IRIS CPRs · 26AS-equivalent data" },
   { n: "04", label: "Payroll", detail: "EOBI · Punjab ESSI · Sindh ESSI" },
-  { n: "05", label: "Evidence", detail: "Vouchers · OCR · FBR e-invoices" },
+  { n: "05", label: "Evidence", detail: "Scanned vouchers · Local OCR · Invoices" },
+];
+
+const engineSteps = [
+  "Subprocess OCR & extraction",
+  "Statutory WHT & Section 153 math",
+  "7 forensic anomaly scanners",
+  "Immutable audit trail indexing",
 ];
 
 const outputs = [
-  { n: "01", label: "Financials", detail: "Schedule III · IFRS statements" },
-  { n: "02", label: "Statutory", detail: "Companies Act 2017 · Auditor's Report" },
-  { n: "03", label: "Tax", detail: "Wealth statement · Section 214" },
-  { n: "04", label: "Review", detail: "Misstatement schedule · MRL" },
-  { n: "05", label: "Opinion", detail: "Auditor's report · ISA 700" },
+  { n: "01", label: "Financials", detail: "Schedule III · IFRS compliant tables" },
+  { n: "02", label: "Statutory", detail: "Companies Act 2017 · Working papers" },
+  { n: "03", label: "Tax Reconciliation", detail: "Section 214 & wealth reconciliation" },
+  { n: "04", label: "Misstatements", detail: "ISA 450 schedule & summary ledger" },
+  { n: "05", label: "Opinion", detail: "ISA 700 report & sign-off blocks" },
 ];
-
-function SideColumn({
-  heading,
-  rows,
-}: {
-  heading: string;
-  rows: { n: string; label: string; detail: string }[];
-}) {
-  return (
-    <div>
-      <div className="mb-sm font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
-        {heading}
-      </div>
-      <ul className="space-y-sm">
-        {rows.map((r) => (
-          <li
-            key={r.n}
-            className="rounded-md border border-hairline bg-canvas px-md py-sm"
-          >
-            <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
-              {r.n} · {r.label}
-            </div>
-            <div className="mt-xxs font-display text-base text-ink">
-              {r.detail}
-            </div>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
 
 export function SourceToOpinion() {
   return (
-    <section id="source-to-opinion" className="bg-canvas pb-section">
-      <div className="mx-auto max-w-content px-md">
+    <section id="source-to-opinion" className="bg-canvas border-b border-hairline py-section scroll-mt-12">
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
         {/* Header */}
-        <div className="mb-xxl max-w-2xl">
-          <span className="mb-sm inline-block font-mono text-xs uppercase tracking-[0.18em] text-muted">
-            Source → Opinion
+        <div className="mb-14 max-w-3xl">
+          <span className="mb-sm inline-block font-mono text-xs uppercase tracking-[0.2em] font-bold text-primary">
+            Source → Opinion Flow
           </span>
-          <h2 className="text-display-lg text-ink">
+          <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl text-ink font-normal leading-[1.05] tracking-tight">
             Every source in. The actual paper out.
           </h2>
-          <p className="mt-md text-lg leading-relaxed text-body">
-            Nothing re-keyed. The ledger, the bank, the tax portals and the
-            vouchers feed one engine — and the working papers write themselves
-            back out.
+          <p className="mt-4 text-base sm:text-lg leading-relaxed text-body max-w-2xl">
+            Nothing re-keyed. The ledger, the bank, the tax portals and the vouchers feed one deterministic engine — and the working papers write themselves directly into Excel.
           </p>
         </div>
 
-        {/* Diagram panel */}
-        <div className="rounded-lg border border-hairline bg-surface-card">
-          <div className="grid items-stretch gap-xl p-xl md:grid-cols-[1fr_auto_1fr]">
+        {/* Pipeline Panel */}
+        <div className="rounded-2xl border border-hairline bg-surface-card p-6 sm:p-8 lg:p-12 shadow-sm">
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] gap-8 lg:gap-10 items-center">
             {/* Left: inputs */}
-            <SideColumn heading="What comes in" rows={inputs} />
-
-            {/* Center: engine */}
-            <div className="flex flex-col items-center justify-center">
-              <div className="relative flex h-44 w-44 items-center justify-center">
-                {/* Orbit ring */}
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 rounded-full border border-dashed border-hairline"
-                />
-                {/* Inner engine disc */}
-                <div className="flex h-32 w-32 flex-col items-center justify-center rounded-full bg-ink text-canvas shadow-[0_8px_30px_-10px_rgba(0,0,0,0.4)]">
-                  <span className="font-display text-lg leading-tight">
-                    VeriAudit
-                  </span>
-                  <span className="mt-xxs text-[10px] uppercase tracking-[0.18em] text-on-dark-soft">
-                    engine
-                  </span>
-                </div>
-                {/* Active dot on the orbit — auto-orbits the engine clockwise */}
-                <span
-                  aria-hidden="true"
-                  className="animate-orbit absolute left-1/2 top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald-500 ring-2 ring-surface-card"
-                />
-                {/* Keyframes for the orbit animation */}
-                <style>{`
-                  @keyframes orbit {
-                    from { offset-distance: 0%;   offset-rotate: 0deg; }
-                    to   { offset-distance: 100%; offset-rotate: 360deg; }
-                  }
-                  .animate-orbit {
-                    offset-path: circle(80px at center);
-                    offset-rotate: 0deg;
-                    animation: orbit 8s linear infinite;
-                  }
-                  @media (prefers-reduced-motion: reduce) {
-                    .animate-orbit { animation: none; offset-distance: 0%; }
-                  }
-                `}</style>
+            <div>
+              <div className="flex items-center gap-2 mb-4">
+                <Database className="h-4 w-4 text-primary" />
+                <span className="font-mono text-xs uppercase tracking-[0.18em] font-bold text-muted">
+                  What comes in · Raw Sources
+                </span>
               </div>
-              <div className="mt-md font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
-                One file · Fully traced
+              <ul className="space-y-3">
+                {inputs.map((r) => (
+                  <li
+                    key={r.n}
+                    className="group rounded-xl border border-hairline bg-canvas p-4 transition-all duration-150 hover:border-primary hover:shadow-xs"
+                  >
+                    <div className="font-mono text-[11px] uppercase tracking-wider text-muted group-hover:text-primary transition-colors">
+                      {r.n} · {r.label}
+                    </div>
+                    <div className="mt-1 font-sans text-sm font-medium text-ink">
+                      {r.detail}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Center: Engine Processing Pipeline */}
+            <div className="flex flex-col items-center justify-center py-6 lg:py-0 px-2 lg:px-6">
+              {/* Connecting Flow Indicator */}
+              <div className="hidden lg:flex flex-col items-center justify-center relative my-2">
+                <div className="h-12 w-0.5 bg-gradient-to-b from-transparent via-primary to-primary" />
+              </div>
+
+              <div className="w-full max-w-xs rounded-2xl border-2 border-primary/30 bg-green-tint/40 p-6 shadow-md text-center">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#163326] text-white shadow-sm mb-3">
+                  <Cpu className="h-6 w-6 text-emerald-300" />
+                </div>
+                <div className="font-display text-2xl font-normal text-ink">
+                  VeriAudit
+                </div>
+                <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-primary font-bold mt-0.5">
+                  Deterministic Core
+                </div>
+
+                <div className="my-4 border-t border-primary/20" />
+
+                <div className="space-y-2 text-left">
+                  {engineSteps.map((step, idx) => (
+                    <div key={step} className="flex items-center gap-2 text-xs text-body">
+                      <span className="h-1.5 w-1.5 rounded-full bg-primary shrink-0 animate-pulse" />
+                      <span className="font-sans text-[11px] font-medium">{step}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="hidden lg:flex flex-col items-center justify-center relative my-2">
+                <div className="h-12 w-0.5 bg-gradient-to-b from-primary via-primary to-transparent" />
               </div>
             </div>
 
             {/* Right: outputs */}
-            <SideColumn heading="The actual paper" rows={outputs} />
+            <div>
+              <div className="flex items-center gap-2 mb-4">
+                <FileCheck className="h-4 w-4 text-primary" />
+                <span className="font-mono text-xs uppercase tracking-[0.18em] font-bold text-muted">
+                  The actual paper · ISA Working Papers
+                </span>
+              </div>
+              <ul className="space-y-3">
+                {outputs.map((r) => (
+                  <li
+                    key={r.n}
+                    className="group rounded-xl border border-hairline bg-canvas p-4 transition-all duration-150 hover:border-emerald-600 hover:shadow-xs"
+                  >
+                    <div className="font-mono text-[11px] uppercase tracking-wider text-muted group-hover:text-primary transition-colors">
+                      {r.n} · {r.label}
+                    </div>
+                    <div className="mt-1 font-sans text-sm font-medium text-ink">
+                      {r.detail}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
           {/* Footer band */}
-          <div className="flex flex-wrap items-center justify-between gap-sm border-t border-hairline bg-surface-card px-xl py-sm font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
-            <span>
-              <span className="text-ink">30+</span> working papers filed before
-              the kickoff call ends.
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-hairline pt-6 font-mono text-xs uppercase tracking-[0.16em] text-muted">
+            <span className="text-body font-medium">
+              <span className="text-ink font-bold">30+</span> working papers generated before the kickoff call concludes.
             </span>
-            <span>
-              Fig. 03 · Source-to-Opinion · Live view
+            <span className="text-muted">
+              Fig. 02 · Source-to-Opinion Traceability
             </span>
           </div>
         </div>

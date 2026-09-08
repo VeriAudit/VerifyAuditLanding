@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, Copy, Check, ChevronDown, HelpCircle, ShieldCheck } from "lucide-react";
+import { ChevronDown, ArrowRight } from "lucide-react";
 
 type FaqItem = {
   question: string;
@@ -10,157 +10,102 @@ type FaqItem = {
 
 const faqs: FaqItem[] = [
   {
-    question: "How does VeriAudit ensure client data confidentiality?",
+    question: "Does VeriAudit send client financial data to public cloud servers?",
     answer:
-      "All document parsing and OCR extraction run locally on your machine. Client ledgers, bank records, and tax challans never leave your environment or get uploaded to public AI servers, ensuring full compliance with ICAP confidentiality standards.",
+      "No. Document parsing and OCR extraction run locally on your workstation using Tesseract 5.x. For optional LLM parsing, only sanitized text fields are processed via encrypted API calls, and no client financial data is ever retained or used for model training.",
   },
   {
-    question: "Which Pakistani bank statements and tax documents are supported?",
+    question: "How does VeriAudit integrate with Microsoft Excel?",
     answer:
-      "VeriAudit is pre-configured to parse PDF statements from major Pakistani banks (HBL, Meezan Bank, UBL, MCB, Bank Alfalah, etc.), as well as FBR withholding tax challans (CPRs), sales tax invoices, and standard ERP trial balances.",
+      "VeriAudit is a native Microsoft Office Web Add-in built on ExcelApi 1.3+. It sits directly in your task pane on Excel for Windows and Excel 365, writing structured rows, reconciliation tables, and lead schedules directly into your active workbook.",
   },
   {
-    question: "Does VeriAudit make autonomous audit decisions?",
+    question: "Can it handle Pakistani withholding tax (Section 153) and ATL rules?",
     answer:
-      "No. VeriAudit automates the time-consuming tasks—data extraction, transaction matching, and anomaly detection. Auditors remain in full control to review, verify, test, and approve every working paper.",
+      "Yes. VeriAudit includes deterministic statutory rules under ITO 2001 Section 153 (Goods 4%, Services 8%, Provincial Sales Tax 16–18%), and automatically flags 100% penalties for Tenth Schedule Active Taxpayer List (ATL) non-filers.",
   },
   {
-    question: "How does it integrate with Microsoft Excel?",
+    question: "Which bank statements and invoice formats are supported?",
     answer:
-      "VeriAudit operates directly inside Excel as a lightweight add-in. It writes structured, formula-linked rows straight into your active workbook without requiring external software or complex server installation.",
+      "It natively parses commercial bank statements (HBL, Meezan, MCB, UBL, Alfalah, Standard Chartered) and vendor invoices in PDF, JPG, PNG, and XLSX formats, handling multi-page scanned documents with 200 DPI subprocess isolation.",
   },
   {
-    question: "Can our firm customize audit rules and working paper templates?",
+    question: "What automated forensic audit tests are included?",
     answer:
-      "Yes. Sampling thresholds, materiality calculations, tickmarks, and schedule layouts can be customized to match your firm's specific audit methodology and review standards.",
+      "7 automated forensic scanners: duplicate invoice detection (R-DUP-01), Benford's Law first-digit distribution (R-BEN-02), round-number cognitive bias (R-RND-03), Section 153 WHT rules (R-WHT-04), ATL non-filer status (R-ATL-05), timeline sanity checks (R-TIM-06), and statistical Z-score outliers (z > 2.5).",
+  },
+  {
+    question: "How long does onboarding and rollout take?",
+    answer:
+      "Zero installation downtime. Simply load the add-in manifest in Excel, and your team can begin ingesting vouchers, matching transactions, and generating Schedule III working papers within five minutes.",
   },
 ];
 
 export function Contact() {
-  const tempEmail = "contact@veriaudit.com";
-  const [copied, setCopied] = useState(false);
   const [openIndex, setOpenIndex] = useState<number | null>(0);
-
-  const handleCopy = () => {
-    navigator.clipboard.writeText(tempEmail);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
 
   const toggleFaq = (idx: number) => {
     setOpenIndex((curr) => (curr === idx ? null : idx));
   };
 
   return (
-    <section id="contact" className="bg-canvas border-b border-hairline py-section scroll-mt-12">
-      <div className="mx-auto max-w-content px-md">
-        <div className="grid items-start gap-xl lg:grid-cols-[1fr_1.3fr]">
-          {/* Left Column — Mail & Contact Info (Remains the same) */}
+    <section id="faq" className="bg-canvas border-b border-hairline py-24 sm:py-32 scroll-mt-12">
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[0.42fr_0.58fr] lg:gap-20">
+          {/* Left Column: FAQ header only + Book a Call */}
           <div>
-            <span className="mb-sm inline-block font-mono text-xs uppercase tracking-[0.18em] text-muted">
-              Contact & Support
+            <span className="font-mono text-xs uppercase tracking-[0.2em] font-bold text-primary">
+              FAQ
             </span>
-            <h2 className="text-display-lg text-ink">
-              Have questions? We're here to help.
+            <h2 className="font-display mt-3 text-4xl sm:text-5xl lg:text-6xl font-normal leading-[1.05] tracking-tight text-ink">
+              Everything you need to know.
             </h2>
-            <p className="mt-md text-lg leading-relaxed text-body">
-              Explore answers to common questions about VeriAudit, or reach out to our team directly via email.
+            <p className="mt-4 text-base sm:text-lg leading-relaxed text-muted">
+              If you have more questions about audit methodologies, firm deployments, or custom tax catalogs, the fastest next step is a 20-minute call with our audit engineering team.
             </p>
-
-            {/* Email Contact Card */}
-            <div className="mt-xl rounded-lg border border-hairline bg-surface-card p-lg">
-              <div className="flex items-center gap-sm">
-                <div className="flex h-10 w-10 items-center justify-center rounded-md bg-canvas text-primary">
-                  <Mail className="h-5 w-5" />
-                </div>
-                <div>
-                  <div className="text-xs font-mono uppercase tracking-[0.14em] text-muted">
-                    Direct Email
-                  </div>
-                  <a
-                    href={`mailto:${tempEmail}`}
-                    className="text-base font-medium text-ink hover:text-primary transition"
-                  >
-                    {tempEmail}
-                  </a>
-                </div>
-              </div>
-
-              <div className="mt-md flex items-center gap-xs">
-                <button
-                  type="button"
-                  onClick={handleCopy}
-                  className="inline-flex items-center gap-xs rounded-md border border-hairline bg-canvas px-sm py-xxs text-xs font-medium text-body hover:bg-surface-soft hover:text-ink transition"
-                >
-                  {copied ? (
-                    <>
-                      <Check className="h-3.5 w-3.5 text-primary" />
-                      <span>Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-3.5 w-3.5" />
-                      <span>Copy Email</span>
-                    </>
-                  )}
-                </button>
-                <a
-                  href={`mailto:${tempEmail}`}
-                  className="inline-flex items-center gap-xs rounded-md bg-primary px-sm py-xxs text-xs font-medium text-on-primary hover:bg-primary-active transition"
-                >
-                  Send Email
-                </a>
-              </div>
-
-              <div className="mt-md pt-md border-t border-hairline flex items-center gap-xs text-xs text-muted">
-                <ShieldCheck className="h-4 w-4 text-primary shrink-0" />
-                <span>We typically respond to auditor inquiries within 24 hours.</span>
-              </div>
+            <div className="mt-8">
+              <a
+                href="mailto:contact@veriaudit.com?subject=VeriAudit%20Inquiry%20%E2%80%94%20Book%20a%20Call"
+                className="inline-flex items-center gap-2 rounded-full bg-ink px-7 py-3 text-sm font-semibold text-canvas hover:bg-primary shadow-md hover:shadow-lg transition-all"
+              >
+                <span>Book a call</span>
+                <ArrowRight size={16} />
+              </a>
             </div>
           </div>
 
-          {/* Right Column — Product FAQs (Replaces Send Message) */}
-          <div>
-            <div className="flex items-center gap-xs mb-md">
-              <HelpCircle className="h-4 w-4 text-primary" />
-              <h3 className="text-xl font-medium text-ink font-display">
-                Frequently Asked Questions
-              </h3>
-            </div>
-
-            <div className="space-y-sm">
-              {faqs.map((faq, idx) => {
-                const isOpen = openIndex === idx;
-                return (
-                  <div
-                    key={faq.question}
-                    className="rounded-lg border border-hairline bg-surface-card overflow-hidden transition-all"
+          {/* Right Column: Interactive Accordion */}
+          <div className="divide-y divide-hairline">
+            {faqs.map((faq, idx) => {
+              const isOpen = openIndex === idx;
+              return (
+                <div key={faq.question} className="py-5 first:pt-0 last:pb-0">
+                  <button
+                    type="button"
+                    onClick={() => toggleFaq(idx)}
+                    className="w-full flex items-center justify-between gap-4 text-left group"
+                    aria-expanded={isOpen}
                   >
-                    <button
-                      type="button"
-                      onClick={() => toggleFaq(idx)}
-                      className="w-full flex items-center justify-between gap-md p-md text-left hover:bg-surface-soft/60 transition"
-                      aria-expanded={isOpen}
+                    <span className="font-medium text-base sm:text-lg text-ink group-hover:text-primary transition-colors leading-snug">
+                      {faq.question}
+                    </span>
+                    <span
+                      className={`shrink-0 flex h-8 w-8 items-center justify-center rounded-full bg-surface-soft text-muted group-hover:text-ink transition-transform duration-200 ${
+                        isOpen ? "rotate-180 bg-green-tint text-primary" : ""
+                      }`}
                     >
-                      <span className="font-medium text-sm text-ink leading-snug">
-                        {faq.question}
-                      </span>
-                      <ChevronDown
-                        className={`h-4 w-4 shrink-0 text-muted transition-transform duration-200 ${
-                          isOpen ? "rotate-180 text-primary" : ""
-                        }`}
-                      />
-                    </button>
+                      <ChevronDown size={18} />
+                    </span>
+                  </button>
 
-                    {isOpen && (
-                      <div className="px-md pb-md text-sm text-body leading-relaxed border-t border-hairline/60 bg-canvas/30 pt-sm">
-                        {faq.answer}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
+                  {isOpen && (
+                    <div className="mt-3 pr-8 text-sm sm:text-base text-body leading-relaxed">
+                      {faq.answer}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>

@@ -10,68 +10,72 @@
   --primary: #217346;
   --primary-active: #1a5c38;
   --primary-disabled: #cfe1d6;
+  --green-dark: #163326;
+  --green-tint: #E8F2EC;
 
   --accent-teal: #5db8a6;
   --accent-amber: #e8a55a;
 
-  /* Surface — warm cream canvas + dark navy product surface */
-  --canvas: #faf9f5;
-  --surface-soft: #f5f0e8;
-  --surface-card: #efe9de;
-  --surface-cream-strong: #e8e0d2;
-  --surface-dark: #181715;
-  --surface-dark-elevated: #252320;
-  --surface-dark-soft: #1f1e1b;
+  /* Surface — warm off-white canvas + white cards lifting off visually */
+  --canvas: #F7F6F2;
+  --surface-soft: #F0EFE9;
+  --surface-card: #FFFFFF;
+  --surface-cream-strong: #EAE8DF;
+  --surface-dark: #163326;
+  --surface-dark-elevated: #1a3d2b;
+  --surface-dark-soft: #12281e;
 
-  /* Hairlines */
-  --hairline: #e6dfd8;
-  --hairline-soft: #ebe6df;
+  /* Hairlines — warm border */
+  --hairline: #E0DED7;
+  --hairline-soft: #ECEAE3;
 
-  /* Text */
-  --ink: #141413;
-  --body-strong: #252523;
-  --body: #3d3d3a;
-  --muted: #6c6a64;
-  --muted-soft: #8e8b82;
+  /* Text — near-black primary + muted olive-grey secondary */
+  --ink: #1C1C1A;
+  --body-strong: #2A2A28;
+  --body: #4A4E47;
+  --muted: #6B7068;
+  --muted-soft: #8E948B;
 
   --on-primary: #ffffff;
-  --on-dark: #faf9f5;
-  --on-dark-soft: #a09d96;
+  --on-dark: #F7F6F2;
+  --on-dark-soft: #C5CCC7;
 
   /* Semantic */
-  --success: #5db872;
+  --success: #217346;
   --warning: #d4a017;
   --error: #c64545;
 }
 
 /* -------------------------------------------------------------------------- */
-/* Dark theme overrides — invert canvas/ink; keep coral voltage                */
+/* Dark theme overrides                                                       */
 /* -------------------------------------------------------------------------- */
 [data-theme="dark"] {
-  --canvas: #181715;
-  --surface-soft: #1f1e1b;
-  --surface-card: #252320;
-  --surface-cream-strong: #2e2c29;
-  --surface-dark: #0d0c0b;
-  --surface-dark-elevated: #1a1916;
-  --surface-dark-soft: #141413;
+  --canvas: #121413;
+  --surface-soft: #181c19;
+  --surface-card: #1c221e;
+  --surface-cream-strong: #252d27;
+  --surface-dark: #0c0e0d;
+  --surface-dark-elevated: #163326;
+  --surface-dark-soft: #101e17;
 
-  --hairline: #2e2c29;
-  --hairline-soft: #252320;
+  --hairline: #2a332d;
+  --hairline-soft: #202722;
 
-  --ink: #faf9f5;
-  --body-strong: #ebe6df;
-  --body: #d4d2cc;
-  --muted: #a09d96;
-  --muted-soft: #6c6a64;
+  --ink: #F7F6F2;
+  --body-strong: #ECEAE3;
+  --body: #C5CCC7;
+  --muted: #8E948B;
+  --muted-soft: #6B7068;
 
-  --on-dark: #faf9f5;
-  --on-dark-soft: #a09d96;
+  --on-dark: #F7F6F2;
+  --on-dark-soft: #C5CCC7;
 
-  /* Excel-green brand — stays vibrant in both themes. */
+  /* Excel-green brand */
   --primary: #217346;
   --primary-active: #1a5c38;
   --primary-disabled: #2a3a30;
+  --green-dark: #163326;
+  --green-tint: #1b3527;
 }
 
 /* -------------------------------------------------------------------------- */

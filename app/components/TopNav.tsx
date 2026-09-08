@@ -6,15 +6,16 @@ import { ThemeToggle } from "./ThemeToggle";
 
 const navItems = [
   { label: "About", href: "#about" },
-  { label: "Product", href: "#demo-video" },
+  { label: "Workflow", href: "#workflow" },
+  { label: "Standards", href: "#standards" },
   { label: "Pricing", href: "#pricing" },
-  { label: "Contact & FAQ", href: "#contact" },
+  { label: "FAQ", href: "#faq" },
 ];
 
 export function TopNav() {
   return (
     <header className="fixed top-4 inset-x-0 z-50 flex justify-center px-4 pointer-events-none">
-      <nav className="pointer-events-auto flex h-14 w-full max-w-4xl items-center justify-between rounded-full border border-hairline bg-canvas/80 px-4 sm:px-6 shadow-[0_8px_32px_-6px_rgba(0,0,0,0.12)] backdrop-blur-xl transition-all">
+      <nav className="pointer-events-auto flex h-14 w-full max-w-4xl items-center justify-between rounded-full border border-hairline bg-canvas/80 px-4 sm:px-6 shadow-[0_8px_32px_-6px_rgba(0,0,0,0.12)] backdrop-blur-md backdrop-filter transition-all">
         {/* Brand: logo image (without text) + wordmark */}
         <Link href="/" className="flex items-center gap-2 text-ink hover:opacity-90 transition">
           <Image
@@ -25,7 +26,7 @@ export function TopNav() {
             className="h-7 w-auto object-contain"
             priority
           />
-          <span className="font-display text-lg tracking-tight font-semibold">VeriAudit</span>
+          <span className="font-display text-xl tracking-tight font-semibold">VeriAudit</span>
         </Link>
 
         {/* Center navigation */}
@@ -44,12 +45,12 @@ export function TopNav() {
 
         {/* Right cluster: primary CTA + theme toggle */}
         <div className="flex items-center gap-2">
-          <Link
-            href="#pricing"
-            className="inline-flex h-8 items-center justify-center rounded-full bg-primary px-3.5 text-xs font-medium text-on-primary hover:bg-primary-active shadow-sm transition"
+          <a
+            href="mailto:contact@veriaudit.com?subject=VeriAudit%20Product%20Inquiry%20%E2%80%94%20Book%20a%20Call"
+            className="inline-flex h-8 items-center justify-center rounded-full bg-ink px-3.5 text-xs font-medium text-canvas hover:bg-primary shadow-sm transition"
           >
-            Try VeriAudit
-          </Link>
+            Book a Call
+          </a>
           <ThemeToggle />
         </div>
       </nav>

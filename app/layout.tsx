@@ -1,20 +1,21 @@
 import type { Metadata } from "next";
-import { Inter, Cormorant_Garamond, JetBrains_Mono } from "next/font/google";
+import { Instrument_Serif, DM_Sans, JetBrains_Mono } from "next/font/google";
 import { ThemeProvider } from "./components/ThemeProvider";
 import { TopNav } from "./components/TopNav";
+import { SmoothScroll } from "./components/SmoothScroll";
 import { VeriAiBubble } from "./components/VeriAiBubble";
 import "./globals.css";
 
-const display = Cormorant_Garamond({
+const display = Instrument_Serif({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: "400",
   variable: "--font-display",
   display: "swap",
 });
 
-const body = Inter({
+const body = DM_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-body",
   display: "swap",
 });
@@ -43,13 +44,14 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${display.variable} ${body.variable} ${mono.variable}`}
     >
-      <body className="min-h-screen bg-canvas text-ink antialiased">
+      <body className="min-h-screen bg-canvas text-ink antialiased selection:bg-[#E8F2EC] selection:text-[#163326]">
         <ThemeProvider
           attribute="data-theme"
           defaultTheme="system"
           enableSystem
           disableTransitionOnChange
         >
+          <SmoothScroll />
           <TopNav />
           <main>{children}</main>
           <VeriAiBubble />

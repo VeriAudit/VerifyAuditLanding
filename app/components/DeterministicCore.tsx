@@ -120,69 +120,70 @@ const cards: Card[] = [
 
 export function DeterministicCore() {
   return (
-    <section id="deterministic-core" className="bg-canvas pb-section">
-      <div className="mx-auto max-w-content px-md">
+    <section id="standards" className="bg-[#163326] text-white py-24 sm:py-32 border-y border-white/10 scroll-mt-12">
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
         {/* Header — two-column on md+, headline + supporting copy */}
-        <div className="mb-xxl grid items-end gap-xl md:grid-cols-2">
+        <div className="mb-14 grid items-end gap-8 md:grid-cols-2">
           <div>
-            <span className="mb-sm inline-flex items-center gap-xs font-mono text-xs uppercase tracking-[0.18em] text-muted">
-              <span className="h-px w-6 bg-primary" aria-hidden="true" />
-              Patent pending · The Core
+            <span className="mb-sm inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] font-bold text-emerald-300">
+              <span className="h-px w-6 bg-emerald-400" aria-hidden="true" />
+              Statutory Framework · The Deterministic Core
             </span>
-            <h2 className="text-display-lg text-ink">
+            <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl text-white font-normal leading-[1.05] tracking-tight">
               An LLM fine-tuned on ICAP,{" "}
-              <span className="font-display italic text-primary">
+              <span className="font-display italic text-emerald-300">
                 chapter and verse.
               </span>
             </h2>
           </div>
-          <p className="text-base leading-relaxed text-body md:text-lg">
-            Audit is a profession built on reproducibility. Generative AI is
-            built on the opposite. VeriAudit&apos;s patent-pending architecture
+          <p className="text-base sm:text-lg leading-relaxed text-white/80">
+            Assurance is a discipline built on non-repudiation and reproducibility. Generative AI is
+            built on probability. VeriAudit&apos;s deterministic architecture
             removes the guesswork: zero hallucinations on financial
-            classifications, 100% reproducible across runs, partners and
-            reviewers, one answer per ledger, no drift, no re-classification,
-            every time.
+            classifications, 100% reproducible across partners and
+            regulatory inspectors, with immutable audit logs every time.
           </p>
         </div>
 
-        {/* Standards grid — 3 cols × 6 rows */}
-        <div className="overflow-hidden rounded-lg border border-hairline bg-surface-card">
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 md:divide-x md:divide-y md:divide-hairline">
-            {cards.map((c, i) => (
-              <div
-                key={`${c.code}-${c.title}-${i}`}
-                className={`p-md md:p-lg ${
-                  // inner-row borders on mobile, md:divide-x/divide-y handles the rest
-                  i < cards.length - 1 ? "border-b border-hairline md:border-b-0" : ""
-                } ${
-                  // for 2-col mobile, every 2nd card needs a left hairline
-                  i % 2 === 1 ? "sm:border-l sm:border-hairline md:border-l-0" : ""
-                }`}
-              >
-                <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
-                  {c.code}
+        {/* Standards grid — 3 cols × 6 rows with alternating row backgrounds & hover border accent */}
+        <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#12281e] shadow-2xl">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 divide-y divide-white/10 md:divide-y-0">
+            {cards.map((c, i) => {
+              // Alternating subtle row tint (rows of 3)
+              const rowIndex = Math.floor(i / 3);
+              const isEvenRow = rowIndex % 2 === 0;
+
+              return (
+                <div
+                  key={`${c.code}-${c.title}-${i}`}
+                  className={`group relative p-6 transition-all duration-150 border-r border-b border-white/10 hover:border-l-4 hover:border-l-emerald-400 hover:bg-[#1a3d2b] cursor-default ${
+                    isEvenRow ? "bg-[#142d22]" : "bg-[#10241b]"
+                  }`}
+                >
+                  <div className="font-mono text-xs uppercase tracking-wider font-bold text-emerald-300">
+                    {c.code}
+                  </div>
+                  <h3 className="mt-2 font-display text-xl font-normal text-white group-hover:text-emerald-200 transition-colors">
+                    {c.title}
+                  </h3>
+                  <p className="mt-2 text-xs sm:text-sm leading-relaxed text-white/70">
+                    {c.description}
+                  </p>
                 </div>
-                <h3 className="mt-xs font-display text-lg font-medium text-ink">
-                  {c.title}
-                </h3>
-                <p className="mt-xs text-sm leading-relaxed text-body">
-                  {c.description}
-                </p>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
 
         {/* CTA */}
-        <div className="mt-xl text-center">
-          <Link
-            href="#how-it-works"
-            className="inline-flex items-center gap-xs text-sm font-medium text-primary underline-offset-4 hover:underline"
+        <div className="mt-12 text-center">
+          <a
+            href="mailto:contact@veriaudit.com?subject=Deterministic%20Core%20Technical%20Whitepaper"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-emerald-300 hover:text-white transition-colors underline-offset-4 hover:underline"
           >
-            Read how the deterministic core works
+            <span>Request technical whitepaper & methodology memo</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+          </a>
         </div>
       </div>
     </section>

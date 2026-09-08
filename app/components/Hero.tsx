@@ -26,29 +26,28 @@ export function Hero() {
               AI for Modern Auditors
             </span>
 
-            <h1 className="text-display-xl text-ink">
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-[62px] text-ink font-normal leading-[1.05] tracking-tight">
               From Documents to Decisions.{" "}
-              <span className="font-display italic text-[#217346]">
-                Automatically.
+              <span className="font-display italic text-primary">
+                With statutory precision.
               </span>
             </h1>
 
-            <p className="mt-lg max-w-md text-base leading-relaxed text-body">
-              Veri Audit automates data extraction, reconciliation, validation
-              and reporting — so you can focus on what really matters.
+            <p className="mt-lg max-w-md text-base sm:text-lg leading-relaxed text-body">
+              VeriAudit automates document extraction, ledger reconciliation, and ISA-compliant working papers — built right into Microsoft Excel.
             </p>
 
             <div className="mt-xl flex flex-wrap items-center gap-md">
-              <Link
-                href="#demo"
-                className="inline-flex h-11 items-center gap-xs justify-center rounded-md bg-primary px-lg text-base font-medium text-on-primary hover:bg-primary-active"
+              <a
+                href="mailto:contact@veriaudit.com?subject=VeriAudit%20Demo%20Request"
+                className="inline-flex h-11 items-center gap-xs justify-center rounded-full bg-ink px-6 text-sm font-semibold text-canvas hover:bg-primary shadow-md hover:shadow-lg transition-all"
               >
-                Book a Demo
+                Book a Call
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
+              </a>
               <Link
                 href="#demo-video"
-                className="inline-flex h-11 items-center justify-center gap-xs rounded-md border border-hairline bg-canvas px-lg text-base font-medium text-ink hover:bg-surface-soft"
+                className="inline-flex h-11 items-center justify-center gap-xs rounded-full border border-hairline bg-surface-card px-6 text-sm font-semibold text-ink hover:bg-surface-soft shadow-sm transition-all"
               >
                 <Play className="h-4 w-4 text-primary" aria-hidden="true" />
                 Watch Demo
@@ -56,16 +55,25 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Right column — product screenshot */}
-          <div className="relative">
-            <Image
-              src="/hero.png"
-              alt="Veri Audit running inside Microsoft Excel, showing the Validation Summary donut and Dashboard KPIs"
-              width={1536}
-              height={1024}
-              priority
-              className="h-auto w-full rounded-xl shadow-[0_30px_80px_-20px_rgba(0,0,0,0.18)] ring-1 ring-hairline"
-            />
+          {/* Right column — product screenshot tilted with deep desk shadow */}
+          <div className="relative pt-4 lg:pt-0">
+            <div className="relative transition-transform duration-500 ease-out hover:rotate-0 lg:rotate-3">
+              <div className="overflow-hidden rounded-xl border border-hairline bg-surface-card p-1.5 shadow-[0_24px_80px_rgba(0,0,0,0.16)] ring-1 ring-black/5">
+                <Image
+                  src="/hero.png"
+                  alt="VeriAudit running inside Microsoft Excel, showing the Validation Summary donut and Dashboard KPIs"
+                  width={1536}
+                  height={1024}
+                  priority
+                  className="h-auto w-full rounded-lg object-cover"
+                />
+              </div>
+              {/* Desk depth badge */}
+              <div className="absolute -bottom-4 -left-4 hidden sm:flex items-center gap-2 rounded-full border border-hairline bg-surface-card px-4 py-2 shadow-lg backdrop-blur-sm">
+                <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="text-xs font-mono font-medium text-ink">ExcelApi 1.3+ Active</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>

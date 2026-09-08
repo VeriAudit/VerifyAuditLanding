@@ -28,6 +28,8 @@ const config: Config = {
         "on-dark-soft": "var(--on-dark-soft)",
         hairline: "var(--hairline)",
         "hairline-soft": "var(--hairline-soft)",
+        "green-dark": "var(--green-dark)",
+        "green-tint": "var(--green-tint)",
         "accent-teal": "var(--accent-teal)",
         "accent-amber": "var(--accent-amber)",
       },
