@@ -11,8 +11,9 @@ export default function Home() {
     <>
       <Hero />
       <Features />
-      <SourceToOpinion />
-      <DeterministicCore />
+      {/* Retained for pitch decks and slides; hidden from website demo */}
+      {/* <SourceToOpinion /> */}
+      {/* <DeterministicCore /> */}
       <Pricing />
       <Contact />
       <Footer />

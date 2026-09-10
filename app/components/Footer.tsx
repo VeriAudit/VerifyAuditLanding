@@ -64,16 +64,6 @@ export function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link href="#source-to-opinion" className="text-white/70 hover:text-white transition-colors">
-                    Source → Opinion Flow
-                  </Link>
-                </li>
-                <li>
-                  <Link href="#standards" className="text-white/70 hover:text-white transition-colors">
-                    18-ISA Standards Matrix
-                  </Link>
-                </li>
-                <li>
                   <Link href="#pricing" className="text-white/70 hover:text-white transition-colors">
                     Annual Plans & Pricing
                   </Link>
