@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, ArrowUp, Copy, Check, Mail, FileSpreadsheet, ShieldCheck } from "lucide-react";
+import { ArrowRight, ArrowUp, Copy, Check, Mail, ShieldCheck } from "lucide-react";
 
 export function Footer() {
   const [copied, setCopied] = useState(false);
@@ -20,7 +20,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-[#163326] text-white/80 py-16 sm:py-20 border-t border-white/10">
+    <footer className="bg-[#10241b] text-white/80 py-16 sm:py-20 border-t border-white/10">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.3fr_2.7fr]">
           {/* Left Column: Brand + Direct Actions */}
@@ -37,43 +37,52 @@ export function Footer() {
                 VeriAudit
               </span>
             </Link>
-            <p className="mt-4 max-w-sm text-sm sm:text-base leading-relaxed text-white/75">
+            <p className="mt-4 max-w-sm text-sm sm:text-base leading-relaxed text-white/75 font-medium">
               Automated audit evidence, reconciliation, and ISA-compliant working papers inside Microsoft Excel. Auditors remain in full control.
             </p>
 
-            {/* Direct Interactive Actions */}
+            {/* Premium Direct Email Display with Copy Icon + Book a Call CTA */}
             <div className="mt-6 flex flex-wrap items-center gap-3">
+              <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-2 backdrop-blur-sm">
+                <Mail className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
+                <a
+                  href={`mailto:${email}`}
+                  className="font-mono text-xs text-white/90 hover:text-emerald-300 transition-colors"
+                >
+                  {email}
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="ml-1 inline-flex h-6 w-6 items-center justify-center rounded-full text-white/60 hover:text-white hover:bg-white/15 transition-all"
+                  aria-label="Copy email address"
+                  title="Copy to clipboard"
+                >
+                  {copied ? (
+                    <Check size={13} className="text-emerald-300" />
+                  ) : (
+                    <Copy size={13} />
+                  )}
+                </button>
+                {copied && (
+                  <span className="text-[10px] font-mono font-semibold text-emerald-300 pr-1">
+                    Copied!
+                  </span>
+                )}
+              </div>
+
               <a
-                href="mailto:Veriaudit.com@gmail.com?subject=VeriAudit%20Product%20Consultation%20%E2%80%94%20Book%20a%20Call"
-                className="inline-flex items-center gap-2 rounded-full bg-emerald-400 px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#163326] hover:bg-emerald-300 shadow-md transition-all"
+                href={`mailto:${email}?subject=VeriAudit%20Product%20Consultation%20%E2%80%94%20Book%20a%20Call`}
+                className="inline-flex items-center gap-1.5 rounded-full bg-emerald-400 px-4 py-2 text-xs font-semibold text-[#163326] hover:bg-emerald-300 shadow-sm transition-all hover:scale-[1.02]"
               >
                 <span>Book a call</span>
-                <ArrowRight size={14} />
+                <ArrowRight size={13} />
               </a>
-
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-4 py-2.5 text-xs font-medium text-white hover:bg-white/15 transition-all"
-                aria-label="Copy contact email"
-              >
-                {copied ? (
-                  <>
-                    <Check size={13} className="text-emerald-300" />
-                    <span className="text-emerald-300">Email Copied!</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy size={13} />
-                    <span>Copy Email</span>
-                  </>
-                )}
-              </button>
             </div>
 
             <div className="mt-6 flex items-center gap-2 text-xs text-white/60">
               <ShieldCheck size={14} className="text-emerald-400 shrink-0" />
-              <span>Zero cloud data leakage · 100% local OCR execution</span>
+              <span>Zero cloud data retention · 100% local OCR execution</span>
             </div>
           </div>
 
@@ -88,11 +97,6 @@ export function Footer() {
                 <li>
                   <Link href="#features" className="text-white/70 hover:text-white transition-colors">
                     5 Capability Groups
-                  </Link>
-                </li>
-                <li>
-                  <Link href="#demo-video" className="text-white/70 hover:text-white transition-colors">
-                    Windows Walkthrough Demo
                   </Link>
                 </li>
                 <li>
@@ -126,7 +130,7 @@ export function Footer() {
               <ul className="mt-4 flex flex-col gap-2.5 text-sm">
                 <li>
                   <a
-                    href="mailto:Veriaudit.com@gmail.com?subject=Request%20Sample%20Excel%20Workbook%20(Schedule%20III)"
+                    href={`mailto:${email}?subject=Request%20Sample%20Excel%20Workbook%20(Schedule%20III)`}
                     className="text-white/70 hover:text-white transition-colors inline-flex items-center gap-1.5"
                   >
                     <span>Sample Workbook (XLSX)</span>
@@ -135,7 +139,7 @@ export function Footer() {
                 </li>
                 <li>
                   <a
-                    href="mailto:Veriaudit.com@gmail.com?subject=Request%20ICAP%20Deterministic%20Methodology%20Memo"
+                    href={`mailto:${email}?subject=Request%20ICAP%20Deterministic%20Methodology%20Memo`}
                     className="text-white/70 hover:text-white transition-colors"
                   >
                     ICAP Methodology Memo
@@ -143,7 +147,7 @@ export function Footer() {
                 </li>
                 <li>
                   <a
-                    href="mailto:Veriaudit.com@gmail.com?subject=Local%20OCR%20Security%20Architecture%20Pack"
+                    href={`mailto:${email}?subject=Local%20OCR%20Security%20Architecture%20Pack`}
                     className="text-white/70 hover:text-white transition-colors"
                   >
                     Security Architecture Pack
@@ -151,7 +155,7 @@ export function Footer() {
                 </li>
                 <li>
                   <a
-                    href="mailto:Veriaudit.com@gmail.com?subject=Pakistani%20WHT%20Section%20153%20Catalog%20Rules"
+                    href={`mailto:${email}?subject=Pakistani%20WHT%20Section%20153%20Catalog%20Rules`}
                     className="text-white/70 hover:text-white transition-colors"
                   >
                     Section 153 WHT Catalog
@@ -159,7 +163,7 @@ export function Footer() {
                 </li>
                 <li>
                   <a
-                    href="mailto:Veriaudit.com@gmail.com?subject=Request%20FBR%20IRIS%20CPR%20Parser%20Spec"
+                    href={`mailto:${email}?subject=Request%20FBR%20IRIS%20CPR%20Parser%20Spec`}
                     className="text-white/70 hover:text-white transition-colors"
                   >
                     FBR IRIS CPR Specs
@@ -168,7 +172,7 @@ export function Footer() {
               </ul>
             </div>
 
-            {/* Column 3: Firm Engagement */}
+            {/* Column 3: Firm Consultation */}
             <div>
               <h4 className="text-xs font-mono font-bold uppercase tracking-[0.16em] text-emerald-300">
                 Firm Consultation
@@ -176,7 +180,7 @@ export function Footer() {
               <ul className="mt-4 flex flex-col gap-2.5 text-sm">
                 <li>
                   <a
-                    href="mailto:Veriaudit.com@gmail.com?subject=Schedule%20Partner-Level%20Walkthrough"
+                    href={`mailto:${email}?subject=Schedule%20Partner-Level%20Walkthrough`}
                     className="text-white/70 hover:text-white transition-colors"
                   >
                     Partner Walkthrough
@@ -184,7 +188,7 @@ export function Footer() {
                 </li>
                 <li>
                   <a
-                    href="mailto:Veriaudit.com@gmail.com?subject=Multi-Partner%20Firm%20Volume%20Licensing"
+                    href={`mailto:${email}?subject=Multi-Partner%20Firm%20Volume%20Licensing`}
                     className="text-white/70 hover:text-white transition-colors"
                   >
                     Volume Pooled Licensing
@@ -192,7 +196,7 @@ export function Footer() {
                 </li>
                 <li>
                   <a
-                    href="mailto:Veriaudit.com@gmail.com?subject=Office%20Add-in%20Deployment%20Support"
+                    href={`mailto:${email}?subject=Office%20Add-in%20Deployment%20Support`}
                     className="text-white/70 hover:text-white transition-colors"
                   >
                     Add-in Manifest Setup
@@ -200,7 +204,7 @@ export function Footer() {
                 </li>
                 <li>
                   <a
-                    href="mailto:Veriaudit.com@gmail.com?subject=Custom%20Working%20Paper%20Template%20Integration"
+                    href={`mailto:${email}?subject=Custom%20Working%20Paper%20Template%20Integration`}
                     className="text-white/70 hover:text-white transition-colors"
                   >
                     Custom Working Papers

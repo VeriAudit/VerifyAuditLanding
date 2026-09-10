@@ -144,7 +144,6 @@ const cards = [
   },
 ];
 
-const VIDEO_SRC = "/demo.mp4";
 
 export function Features() {
   const ref = React.useRef<HTMLElement>(null);
@@ -160,9 +159,7 @@ export function Features() {
   const C = 84;
 
   return (
-    <>
-      {/* Stacked Cards Section */}
-      <section
+    <section
         id="features"
         ref={ref}
         className="relative scroll-mt-24"
@@ -202,44 +199,6 @@ export function Features() {
           </div>
         </div>
       </section>
-
-      {/* Windows Walkthrough Video Player Section */}
-      <section id="demo-video" className="bg-canvas border-b border-hairline py-24 sm:py-32 scroll-mt-12">
-        <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
-          <Reveal>
-            <div className="mb-8 max-w-2xl">
-              <span className="mb-sm inline-block font-mono text-xs uppercase tracking-[0.18em] font-bold text-primary">
-                Product Walkthrough
-              </span>
-              <h3 className="font-display text-3xl sm:text-4xl text-ink font-normal leading-tight">
-                See VeriAudit in action inside Excel.
-              </h3>
-              <p className="mt-2 text-base leading-relaxed text-body font-medium">
-                Watch how automated OCR, multi-tier reconciliation, and forensic anomaly detection execute natively within the workbook task pane.
-              </p>
-            </div>
-          </Reveal>
-
-          {/* Clean Video Player Container */}
-          <Reveal delay={0.15}>
-            <div className="relative overflow-hidden rounded-2xl border border-hairline bg-black shadow-[0_24px_70px_-15px_rgba(0,0,0,0.25)] ring-1 ring-black/10">
-              <div className="relative aspect-video w-full flex items-center justify-center">
-                <video
-                  src={VIDEO_SRC}
-                  controls
-                  poster="/hero.png"
-                  preload="metadata"
-                  playsInline
-                  className="h-full w-full object-cover"
-                >
-                  Your browser does not support the video tag.
-                </video>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-    </>
   );
 }
 
