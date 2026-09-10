@@ -66,10 +66,10 @@ export function Contact() {
             <div className="mt-8">
               <a
                 href="mailto:Veriaudit.com@gmail.com?subject=VeriAudit%20Product%20Inquiry%20%E2%80%94%20Book%20a%20Call"
-                className="inline-flex items-center gap-2 rounded-full bg-[#14B8A6] px-8 py-3.5 text-sm font-bold text-[#042F2E] hover:bg-[#2DD4BF] shadow-[0_0_24px_rgba(20,184,166,0.45)] hover:shadow-[0_0_35px_rgba(20,184,166,0.65)] transition-all hover:scale-[1.03]"
+                className="inline-flex items-center gap-2 rounded-full bg-emerald-400 px-8 py-3.5 text-sm font-semibold text-[#163326] hover:bg-emerald-300 shadow-md transition-all hover:scale-[1.02]"
               >
                 <span>Book a call</span>
-                <ArrowRight size={15} className="stroke-[2.5]" />
+                <ArrowRight size={15} />
               </a>
             </div>
           </Reveal>
@@ -94,7 +94,7 @@ export function Contact() {
                       <span
                         className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-200 ${
                           isOpen
-                            ? "bg-[#14B8A6] text-[#042F2E] border-[#14B8A6]"
+                            ? "bg-[#163326] text-white border-[#163326]"
                             : "border-hairline bg-surface-card text-ink group-hover:border-primary"
                         }`}
                       >

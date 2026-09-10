@@ -37,10 +37,10 @@ export function Footer() {
             <div className="mt-6">
               <a
                 href={`mailto:${email}?subject=VeriAudit%20Product%20Consultation%20%E2%80%94%20Book%20a%20Call`}
-                className="inline-flex items-center gap-2 rounded-full bg-[#14B8A6] px-6 py-2.5 text-xs sm:text-sm font-bold text-[#042F2E] hover:bg-[#2DD4BF] shadow-[0_0_20px_rgba(20,184,166,0.4)] transition-all hover:scale-[1.02]"
+                className="inline-flex items-center gap-2 rounded-full bg-emerald-400 px-6 py-2.5 text-xs sm:text-sm font-semibold text-[#163326] hover:bg-emerald-300 shadow-md transition-all hover:scale-[1.02]"
               >
                 <span>Book a call</span>
-                <ArrowRight size={14} className="stroke-[2.5]" />
+                <ArrowRight size={14} />
               </a>
             </div>
 

@@ -64,15 +64,15 @@ export function Hero() {
             </p>
           </Reveal>
 
-          {/* Action CTA with High-Contrast Distinct Accent Color (#14B8A6 Teal) */}
+          {/* Action CTA */}
           <Reveal delay={0.2}>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
               <a
                 href="mailto:Veriaudit.com@gmail.com?subject=VeriAudit%20Product%20Walkthrough%20Request"
-                className="inline-flex h-12 items-center gap-2 justify-center rounded-full bg-[#14B8A6] px-8 text-sm font-bold text-[#042F2E] hover:bg-[#2DD4BF] shadow-[0_0_25px_rgba(20,184,166,0.45)] hover:shadow-[0_0_35px_rgba(20,184,166,0.65)] transition-all hover:scale-[1.03]"
+                className="inline-flex h-12 items-center gap-2 justify-center rounded-full bg-emerald-400 px-8 text-sm font-semibold text-[#163326] hover:bg-emerald-300 shadow-md transition-all hover:scale-[1.02]"
               >
                 <span>Book a Call</span>
-                <ArrowRight className="h-4 w-4 stroke-[2.5]" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
           </Reveal>

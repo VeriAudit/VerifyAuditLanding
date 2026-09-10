@@ -46,7 +46,7 @@ export function TopNav() {
         <div className="flex items-center gap-2">
           <a
             href="mailto:Veriaudit.com@gmail.com?subject=VeriAudit%20Product%20Inquiry%20%E2%80%94%20Book%20a%20Call"
-            className="inline-flex h-8 items-center justify-center rounded-full bg-[#14B8A6] px-4 text-xs font-bold text-[#042F2E] hover:bg-[#2DD4BF] shadow-[0_0_16px_rgba(20,184,166,0.4)] transition-all hover:scale-[1.03]"
+            className="inline-flex h-8 items-center justify-center rounded-full bg-emerald-400 px-4 text-xs font-semibold text-[#163326] hover:bg-emerald-300 shadow-sm transition-all hover:scale-[1.02]"
           >
             Book a Call
           </a>

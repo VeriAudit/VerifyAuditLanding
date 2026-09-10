@@ -1,59 +1,54 @@
 "use client";
 
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import React from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import {
-  FileText,
-  ArrowRight,
-  Check,
-  CheckCircle2,
-  ShieldCheck,
-  Cpu,
-  Layers,
+  Upload,
+  Sparkles,
+  ArrowLeftRight,
+  ShieldAlert,
   FileSpreadsheet,
-  Workflow,
+  Check,
+  FileText,
+  CheckCircle2,
+  AlertCircle,
+  Database,
 } from "lucide-react";
 import { Reveal } from "./Reveal";
 
-type StageKey = "ingest" | "match" | "report";
+function useViewportHeight() {
+  const [h, setH] = React.useState(900);
+  React.useEffect(() => {
+    const update = () => setH(window.innerHeight);
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
+  return h;
+}
 
-type StageData = {
-  key: StageKey;
-  step: string;
-  shortTitle: string;
-  headline: string;
-  summary: string;
-  tag: string;
-  bullets: string[];
-  mock: {
-    sheet: string;
-    title: string;
-    badge: string;
-    headers: string[];
-    rows: Array<{
-      col1: string;
-      col2: string;
-      col3: string;
-      status: string;
-    }>;
-    footer: string;
-  };
-};
+function stackY(a: number, i: number, n: number, E: number, C: number, gap: number) {
+  const yActive = -((n - 1 - 2 * a) * (C + gap)) / 2;
+  let offset = 0;
+  if (i > a) {
+    const k = i - a;
+    offset = E / 2 + ((2 * k - 1) * C) / 2 + k * gap;
+  } else if (i < a) {
+    const k = a - i;
+    offset = -(E / 2 + ((2 * k - 1) * C) / 2 + k * gap);
+  }
+  return yActive + offset;
+}
 
-const stages: StageData[] = [
+// 5 Group Cards with authentic audit copy, high-contrast typography, and rich spreadsheet mockups
+const cards = [
   {
-    key: "ingest",
-    step: "01",
-    shortTitle: "Ingest & Extract",
-    headline: "Multi-Source Document Ingestion & Local OCR",
-    summary:
-      "Drop client bank statements, vendor tax invoices, withholding tax challans, and payroll summaries in PDF, JPG, PNG, or XLSX. Automatic 200 DPI subprocess OCR extracts verified data with zero cloud uploads.",
-    tag: "Tesseract 5.x · 0 Cloud Send",
-    bullets: [
-      "Subprocess isolation with hard 60s compute timeouts",
-      "Native parsing for HBL, Meezan, MCB, UBL, and Alfalah statements",
-      "FBR IRIS CPR & Section 153 tax challan validation",
-    ],
+    bg: "#CDE3D5", // Soft sage / fresh mint
+    text: "#143522",
+    badgeBg: "rgba(20, 53, 34, 0.12)",
+    label: "Step 01 · Ingestion & Evidence Vault",
+    title: "Multi-Source Document Ingestion.",
+    body: "Drop client bank statements, vendor tax invoices, withholding tax challans, and payroll summaries in PDF, JPG, PNG, or XLSX. Automatic 200 DPI subprocess OCR extracts data with zero cloud uploads.",
     mock: {
       sheet: "INGESTION_QUEUE.xlsx",
       title: "Active Evidence Ingestion Queue",
@@ -64,22 +59,36 @@ const stages: StageData[] = [
         { col1: "VCH-2024-002", col2: "Invoices_Batch.pdf", col3: "48 Invoices", status: "Local 200 DPI" },
         { col1: "VCH-2024-003", col2: "FBR_WHT_CPR.pdf", col3: "Sec 153 Math", status: "Verified Filer" },
       ],
-      footer: "Local Tesseract 5.x Subprocess · Zero Data Retention",
+      footer: "Local Tesseract 5.x Subprocess · Zero Retention",
     },
   },
   {
-    key: "match",
-    step: "02",
-    shortTitle: "Deterministic Matching",
-    headline: "4-Tier Reconciliation & Forensic Scanners",
-    summary:
-      "Reconcile GL accounts against bank statements and vendor ledgers automatically. 100% exact, Section 153 WHT-adjusted matching, fuzzy narration matches, and Benford's Law distribution conformity across 100% of transactions.",
-    tag: "Sec 153 Math · Benford's Law",
-    bullets: [
-      "100% population testing eliminating audit sampling risk",
-      "7 deterministic forensic anomaly scanners (R-BEN-02, R-DUP-01)",
-      "Automated Tenth Schedule ATL non-filer surcharge detection",
-    ],
+    bg: "#E3DDD3", // Warm sandstone / editorial cream
+    text: "#22201C",
+    badgeBg: "rgba(34, 32, 28, 0.12)",
+    label: "Step 02 · Dual-Engine Text & Data Extraction",
+    title: "Local OCR & Structured Field Parsing.",
+    body: "Two-stage verification pipeline: local Tesseract 5.x extracts raw tabular numbers within bounded 60s hard timeouts, while deterministic LLM parsing extracts validated NTNs, CPR numbers, gross amounts, and sales tax splits.",
+    mock: {
+      sheet: "PARSED_VOUCHERS.xlsx",
+      title: "Extracted Voucher #INV-8842",
+      badge: "Deterministic LLM",
+      headers: ["Field Name", "Extracted Value", "FBR Tax Code", "Status"],
+      rows: [
+        { col1: "Vendor NTN / CPR", col2: "1428570-3 / CPR-994", col3: "Active Taxpayer", status: "Validated" },
+        { col1: "Gross Bill Amount", col2: "PKR 1,250,000", col3: "Sales Tax Excluded", status: "Tied to GL" },
+        { col1: "Sec 153 WHT (4%)", col2: "PKR 50,000", col3: "Govt Treasury", status: "Challan Tied" },
+      ],
+      footer: "Zero Hallucinations · Cryptographic Field Verification",
+    },
+  },
+  {
+    bg: "#163326", // Deep forest green — dark contrast rhythm
+    text: "#FFFFFF",
+    badgeBg: "rgba(255, 255, 255, 0.16)",
+    label: "Step 03 · Automated Reconciliation Engine",
+    title: "Multi-Tier Transaction Matching.",
+    body: "Reconcile GL accounts against bank statements and vendor ledgers automatically. Supports 100% exact matching, Section 153 WHT-adjusted matching, fuzzy narration matches, and complex 1:N / N:1 settlement splits with immutable audit logs.",
     mock: {
       sheet: "RECON_MATRIX.xlsx",
       title: "GL ↔ Bank Statement Matching Engine",
@@ -94,18 +103,32 @@ const stages: StageData[] = [
     },
   },
   {
-    key: "report",
-    step: "03",
-    shortTitle: "ISA Working Papers",
-    headline: "Formula-Linked Workpapers Inside Excel",
-    summary:
-      "Export fully reconciled, formula-linked Schedule III lead schedules directly into your firm's standard Excel workbooks. Every exported cell contains an immutable audit trail back to source vouchers for partner sign-off.",
-    tag: "ExcelApi 1.3+ · ISA 700 Ready",
-    bullets: [
-      "Dynamic formulas tied directly to active Excel cells",
-      "Live cross-referencing to underlying scanned evidence",
-      "Compatible with your firm's existing custom review templates",
-    ],
+    bg: "#E8DFD0", // Warm buff / regulatory parchment
+    text: "#25211B",
+    badgeBg: "rgba(37, 33, 27, 0.12)",
+    label: "Step 04 · Forensic Anomaly Scanners",
+    title: "Automated Fraud & Audit Heuristics.",
+    body: "Seven deterministic scanners test 100% of transactions: Benford's Law distribution conformity (R-BEN-02), duplicate invoices, round numbers, split vouchers bypassing approval thresholds, and active taxpayer status verification.",
+    mock: {
+      sheet: "ANOMALY_SCANNER.xlsx",
+      title: "Forensic Heuristic Battery",
+      badge: "7 Tests Active",
+      headers: ["Audit Rule ID", "Test Description", "Dataset Sample", "Verdict"],
+      rows: [
+        { col1: "R-BEN-02", col2: "Benford's Law 1st Digit", col3: "25,630 Ledger Entries", status: "98.4% Conformity" },
+        { col1: "R-DUP-01", col2: "Duplicate Invoice Match", col3: "Vendor & Amount Pairs", status: "0 Duplicates Found" },
+        { col1: "R-WHT-04", col2: "Section 153 Rate Check", col3: "Tax Challan Variance", status: "100% Compliant" },
+      ],
+      footer: "Complete Population Testing · 0 Sampling Risk",
+    },
+  },
+  {
+    bg: "#CCE4DD", // Soft analytical sea-glass / precision teal
+    text: "#10332A",
+    badgeBg: "rgba(16, 51, 42, 0.12)",
+    label: "Step 05 · Excel Working Paper Output",
+    title: "Statutory Workpapers Inside Excel.",
+    body: "Export fully reconciled, formula-linked Schedule III lead schedules directly into your firm's standard Excel workbooks. Every exported cell contains an audit trail back to source vouchers, allowing partners to review and sign off with complete confidence.",
     mock: {
       sheet: "SCHEDULE_III_LEAD.xlsx",
       title: "Schedule III Lead Schedule Generator",
@@ -121,239 +144,223 @@ const stages: StageData[] = [
   },
 ];
 
+
 export function Features() {
-  const [activeStage, setActiveStage] = useState<StageKey>("ingest");
-  const current = stages.find((s) => s.key === activeStage) || stages[0];
+  const ref = React.useRef<HTMLElement>(null);
+  const viewport = useViewportHeight();
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start start", "end end"],
+  });
+
+  const active = useTransform(scrollYProgress, [0, 1], [0, cards.length - 1]);
+  const gap = 14;
+  const E = Math.min(560, Math.max(420, viewport * 0.7));
+  const C = 84;
 
   return (
     <section
-      id="features"
-      className="relative scroll-mt-24 py-[100px] bg-canvas border-b border-hairline"
+        id="features"
+        ref={ref}
+        className="relative scroll-mt-24"
+        style={{ height: `${cards.length * 100}vh`, background: "var(--canvas)" }}
+      >
+        <div className="pt-24 sm:pt-32">
+          <div className="mx-auto w-full max-w-[1400px] px-5 sm:px-8">
+            <Reveal>
+              <span className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-primary">
+                End-to-End Assurance Workflow
+              </span>
+              <h2 className="font-display mt-3 text-4xl sm:text-5xl lg:text-6xl font-normal leading-[1.05] tracking-tight text-ink">
+                Five Capability Groups. One Continuous Audit Engine.
+              </h2>
+              <p className="mt-3 text-base sm:text-lg text-body max-w-2xl font-medium">
+                From raw unstructured vouchers to locked, formula-linked Schedule III working papers directly inside Microsoft Excel.
+              </p>
+            </Reveal>
+          </div>
+        </div>
+
+        {/* Sticky viewport container */}
+        <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-center">
+          <div className="relative mx-auto h-[600px] w-full max-w-5xl px-4 sm:px-6">
+            {cards.map((card, i) => (
+              <StackFeatureCard
+                key={card.title}
+                card={card}
+                index={i}
+                total={cards.length}
+                active={active}
+                E={E}
+                C={C}
+                gap={gap}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+  );
+}
+
+function StackFeatureCard({
+  card,
+  index,
+  total,
+  active,
+  E,
+  C,
+  gap,
+}: {
+  card: (typeof cards)[0];
+  index: number;
+  total: number;
+  active: any;
+  E: number;
+  C: number;
+  gap: number;
+}) {
+  const yCenters = React.useMemo(
+    () => [0, 1, 2, 3, 4].map((a) => stackY(a, index, total, E, C, gap)),
+    [index, total, E, C, gap],
+  );
+  const hValues = React.useMemo(
+    () => [0, 1, 2, 3, 4].map((a) => (a === index ? E : C)),
+    [index, E, C],
+  );
+
+  const yCenter = useTransform(active, [0, 1, 2, 3, 4], yCenters);
+  const h = useTransform(active, [0, 1, 2, 3, 4], hValues);
+  const yTop = useTransform([yCenter, h], ([yc, hv]) => (yc as number) - (hv as number) / 2);
+
+  const progress = useTransform(h, [C, E], [0, 1]);
+  const zIndex = useTransform(active, (v: number) => total - Math.round(Math.abs(v - index)));
+  const titleScale = useTransform(progress, [0, 1], [0.85, 1]);
+  const bodyOpacity = useTransform(progress, [0, 1], [0, 1]);
+  const bodyY = useTransform(progress, [0, 1], [10, 0]);
+  const bodyDisplay = useTransform(progress, (p) => (p > 0.02 ? "block" : "none"));
+  const mockOpacity = useTransform(progress, [0, 1], [0, 1]);
+  const mockX = useTransform(progress, [0, 1], [16, 0]);
+  const mockScale = useTransform(progress, [0, 1], [0.94, 1]);
+  const mockDisplay = useTransform(progress, (p) => (p > 0.02 ? "block" : "none"));
+
+  return (
+    <motion.div
+      className="absolute left-1/2 top-1/2 w-full max-w-5xl overflow-hidden rounded-[2rem] shadow-xl border border-black/10"
+      style={{
+        x: "-50%",
+        y: yTop,
+        height: h,
+        background: card.bg,
+        color: card.text,
+        zIndex,
+      }}
     >
-      <div className="mx-auto w-full max-w-[1400px] px-5 sm:px-8">
-        {/* Header Block */}
-        <div className="mx-auto max-w-3xl text-center">
-          <Reveal>
-            <span className="text-xs font-sans font-semibold uppercase tracking-[0.1em] text-primary">
-              The VeriAudit Engine
-            </span>
-            <h2 className="font-sans mt-3 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.15] tracking-[-0.02em] text-ink">
-              Three Deterministic Stages. One Audit Engine.
-            </h2>
-            <p className="mx-auto mt-4 max-w-[600px] text-base sm:text-lg text-body font-normal leading-[1.6]">
-              From raw unstructured vouchers to locked, formula-linked Schedule III working papers directly inside Microsoft Excel.
-            </p>
-          </Reveal>
+      <div className="flex h-full w-full flex-col items-center justify-between p-6 sm:p-8 lg:flex-row lg:items-center lg:gap-8">
+        {/* Left side: narrative */}
+        <div className="flex flex-1 flex-col items-center lg:items-start text-center lg:text-left">
+          <span
+            className="w-fit rounded-full px-3.5 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.14em]"
+            style={{
+              background: card.badgeBg,
+              color: card.text,
+            }}
+          >
+            {card.label}
+          </span>
+
+          <motion.h3
+            className="font-display mt-3 origin-center text-[clamp(24px,3.5vw,40px)] font-normal leading-[1.08] tracking-tight lg:origin-left"
+            style={{ color: card.text, scale: titleScale }}
+          >
+            {card.title}
+          </motion.h3>
+
+          <motion.p
+            className="mt-3.5 max-w-lg text-base sm:text-lg leading-relaxed font-medium"
+            style={{
+              display: bodyDisplay,
+              opacity: bodyOpacity,
+              y: bodyY,
+              color: card.text,
+            }}
+          >
+            {card.body}
+          </motion.p>
         </div>
 
-        {/* 3-Column Workflow Grid / Interactive Stage Selector */}
-        <div className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-3">
-          {stages.map((stage, idx) => {
-            const isSelected = activeStage === stage.key;
-            return (
-              <button
-                key={stage.key}
-                type="button"
-                onClick={() => setActiveStage(stage.key)}
-                className={`group relative flex flex-col justify-between rounded-2xl p-6 text-left transition-all duration-200 border ${
-                  isSelected
-                    ? "bg-surface-card border-primary/60 shadow-[0_8px_30px_rgba(33,115,70,0.15)] ring-2 ring-primary/25"
-                    : "bg-surface-card/60 border-hairline hover:bg-surface-card hover:border-hairline-soft"
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span
-                      className={`font-mono text-xs font-bold uppercase tracking-[0.1em] rounded-full px-2.5 py-0.5 ${
-                        isSelected
-                          ? "bg-primary text-white"
-                          : "bg-surface-soft text-muted group-hover:text-ink"
-                      }`}
-                    >
-                      Stage {stage.step}
-                    </span>
-                    <span className="font-mono text-[11px] text-muted-soft">
-                      {idx < stages.length - 1 ? "Next: Stage 0" + (idx + 2) : "Final Output"}
-                    </span>
-                  </div>
-
-                  <h3 className="mt-4 font-sans text-xl font-bold tracking-tight text-ink">
-                    {stage.shortTitle}
-                  </h3>
-                  <p className="mt-2 text-xs sm:text-sm text-body font-normal leading-[1.6] line-clamp-2">
-                    {stage.summary}
-                  </p>
-                </div>
-
-                <div className="mt-6 flex items-center justify-between border-t border-hairline pt-3">
-                  <span className="font-mono text-[11px] font-medium text-primary">
-                    {stage.tag}
-                  </span>
-                  <span
-                    className={`inline-flex items-center gap-1 text-xs font-semibold transition-transform ${
-                      isSelected ? "text-primary translate-x-1" : "text-muted group-hover:text-ink"
-                    }`}
-                  >
-                    <span>Inspect</span>
-                    <ArrowRight size={13} />
-                  </span>
-                </div>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Single Clean Visual Card for the "Engine" (Ingest -> Match -> Report) */}
-        <Reveal delay={0.15} className="mt-8">
-          <div className="relative overflow-hidden rounded-3xl border border-hairline bg-surface-card p-6 sm:p-8 lg:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.08)]">
-            {/* Top Engine Pipeline Tracker */}
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-hairline pb-6">
+        {/* Right side: High-Clarity Excel/Audit Table Mockup */}
+        <motion.div
+          className="flex-shrink-0 mt-4 lg:mt-0 w-full sm:w-[400px] lg:w-[460px]"
+          style={{
+            display: mockDisplay,
+            opacity: mockOpacity,
+            x: mockX,
+            scale: mockScale,
+          }}
+        >
+          <div className="overflow-hidden rounded-xl bg-white text-slate-900 shadow-2xl border border-black/15">
+            {/* Sheet Ribbon Header */}
+            <div className="flex items-center justify-between border-b border-slate-200 bg-slate-100 px-3.5 py-2 text-xs">
               <div className="flex items-center gap-2">
-                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                  <Cpu size={16} />
+                <span className="flex h-4 w-4 items-center justify-center rounded-[2px] bg-emerald-700 text-white font-bold text-[9px]">
+                  X
                 </span>
-                <span className="font-mono text-xs font-bold uppercase tracking-[0.1em] text-ink">
-                  Deterministic Pipeline Architecture
+                <span className="font-mono text-[11px] font-semibold text-slate-700">
+                  {card.mock.sheet}
                 </span>
               </div>
-
-              {/* Progress Breadcrumbs: Ingest -> Match -> Report */}
-              <div className="flex items-center gap-1.5 sm:gap-2">
-                {stages.map((st, i) => (
-                  <React.Fragment key={st.key}>
-                    <button
-                      type="button"
-                      onClick={() => setActiveStage(st.key)}
-                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-xs font-bold transition-all ${
-                        activeStage === st.key
-                          ? "bg-primary text-white shadow-sm"
-                          : "bg-surface-soft text-muted hover:text-ink"
-                      }`}
-                    >
-                      <span>{st.step}</span>
-                      <span className="hidden sm:inline">{st.shortTitle.split(" ")[0]}</span>
-                    </button>
-                    {i < stages.length - 1 && (
-                      <span className="font-mono text-xs text-muted" aria-hidden="true">
-                        →
-                      </span>
-                    )}
-                  </React.Fragment>
-                ))}
-              </div>
+              <span className="rounded-full bg-emerald-100 px-2 py-0.5 font-mono text-[10px] font-bold text-emerald-800 border border-emerald-300/60">
+                {card.mock.badge}
+              </span>
             </div>
 
-            {/* Stage Body: Narrative on Left, High-Clarity Table Mockup on Right */}
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={current.key}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.22 }}
-                className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center"
-              >
-                {/* Left Column: Stage Detail */}
-                <div className="lg:col-span-5">
-                  <span className="inline-block rounded-full bg-emerald-500/10 px-3 py-1 font-sans text-xs font-semibold uppercase tracking-[0.1em] text-emerald-800 dark:text-emerald-300">
-                    Stage {current.step} · {current.shortTitle}
-                  </span>
-                  <h3 className="mt-3 font-sans text-2xl sm:text-3xl font-bold leading-[1.2] tracking-[-0.02em] text-ink">
-                    {current.headline}
-                  </h3>
-                  <p className="mt-4 text-sm sm:text-base leading-[1.6] text-body font-normal">
-                    {current.summary}
-                  </p>
+            {/* Table Mockup */}
+            <div className="p-3">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-2 font-mono">
+                {card.mock.title}
+              </div>
 
-                  <ul className="mt-6 space-y-2.5">
-                    {current.bullets.map((bullet) => (
-                      <li key={bullet} className="flex items-start gap-2.5 text-xs sm:text-sm">
-                        <CheckCircle2
-                          size={16}
-                          className="mt-0.5 shrink-0 text-primary"
-                        />
-                        <span className="text-body font-normal">{bullet}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="mt-8 flex items-center gap-3">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-canvas px-3 py-1 font-mono text-[11px] text-muted">
-                      <ShieldCheck size={13} className="text-primary" />
-                      100% Deterministic Code
-                    </span>
-                  </div>
+              <div className="overflow-hidden rounded border border-slate-200 text-[11px]">
+                <div className="grid grid-cols-12 gap-1 bg-slate-50 px-2.5 py-1.5 font-mono font-bold text-slate-600 border-b border-slate-200">
+                  <div className="col-span-3 truncate">{card.mock.headers[0]}</div>
+                  <div className="col-span-4 truncate">{card.mock.headers[1]}</div>
+                  <div className="col-span-3 truncate">{card.mock.headers[2]}</div>
+                  <div className="col-span-2 text-right truncate">{card.mock.headers[3]}</div>
                 </div>
 
-                {/* Right Column: Excel Mockup for this stage */}
-                <div className="lg:col-span-7">
-                  <div className="overflow-hidden rounded-xl border border-hairline bg-white text-slate-900 shadow-xl dark:border-white/10">
-                    {/* Ribbon Header */}
-                    <div className="flex items-center justify-between border-b border-slate-200 bg-slate-100 px-4 py-2.5 text-xs">
-                      <div className="flex items-center gap-2">
-                        <span className="flex h-4 w-4 items-center justify-center rounded-[2px] bg-emerald-700 text-[9px] font-bold text-white">
-                          X
-                        </span>
-                        <span className="font-mono text-[11px] font-semibold text-slate-700">
-                          {current.mock.sheet}
-                        </span>
-                      </div>
-                      <span className="rounded-full border border-emerald-300/60 bg-emerald-50 px-2 py-0.5 font-mono text-[10px] font-bold text-emerald-800">
-                        {current.mock.badge}
+                {card.mock.rows.map((row, idx) => (
+                  <div
+                    key={row.col1}
+                    className={`grid grid-cols-12 gap-1 px-2.5 py-2 items-center ${
+                      idx % 2 === 0 ? "bg-white" : "bg-slate-50/70"
+                    } ${idx !== card.mock.rows.length - 1 ? "border-b border-slate-100" : ""}`}
+                  >
+                    <div className="col-span-3 font-mono font-medium text-slate-700 truncate">
+                      {row.col1}
+                    </div>
+                    <div className="col-span-4 font-sans font-medium text-slate-900 truncate">
+                      {row.col2}
+                    </div>
+                    <div className="col-span-3 font-mono text-slate-600 truncate">
+                      {row.col3}
+                    </div>
+                    <div className="col-span-2 text-right">
+                      <span className="inline-flex items-center gap-0.5 rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[9px] font-bold text-emerald-700 border border-emerald-200">
+                        <Check size={10} strokeWidth={3} />
+                        <span className="truncate">{row.status}</span>
                       </span>
                     </div>
-
-                    {/* Table View */}
-                    <div className="p-4">
-                      <div className="mb-2 font-mono text-[11px] font-bold uppercase tracking-wider text-slate-600">
-                        {current.mock.title}
-                      </div>
-
-                      <div className="overflow-hidden rounded border border-slate-200 text-[11px]">
-                        <div className="grid grid-cols-12 gap-1 border-b border-slate-200 bg-slate-50 px-3 py-2 font-mono font-bold text-slate-600">
-                          <div className="col-span-3 truncate">{current.mock.headers[0]}</div>
-                          <div className="col-span-4 truncate">{current.mock.headers[1]}</div>
-                          <div className="col-span-3 truncate">{current.mock.headers[2]}</div>
-                          <div className="col-span-2 text-right truncate">{current.mock.headers[3]}</div>
-                        </div>
-
-                        {current.mock.rows.map((row, idx) => (
-                          <div
-                            key={row.col1}
-                            className={`grid grid-cols-12 gap-1 items-center px-3 py-2 ${
-                              idx % 2 === 0 ? "bg-white" : "bg-slate-50/70"
-                            } ${idx !== current.mock.rows.length - 1 ? "border-b border-slate-100" : ""}`}
-                          >
-                            <div className="col-span-3 font-mono font-medium text-slate-700 truncate">
-                              {row.col1}
-                            </div>
-                            <div className="col-span-4 font-sans font-medium text-slate-900 truncate">
-                              {row.col2}
-                            </div>
-                            <div className="col-span-3 font-mono text-slate-600 truncate">
-                              {row.col3}
-                            </div>
-                            <div className="col-span-2 text-right">
-                              <span className="inline-flex items-center gap-1 rounded border border-emerald-200 bg-emerald-50 px-1.5 py-0.5 font-mono text-[9px] font-bold text-emerald-700">
-                                <Check size={10} strokeWidth={3} />
-                                <span className="truncate">{row.status}</span>
-                              </span>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-
-                      <div className="mt-3 text-center font-mono text-[10px] text-slate-500">
-                        {current.mock.footer}
-                      </div>
-                    </div>
                   </div>
-                </div>
-              </motion.div>
-            </AnimatePresence>
+                ))}
+              </div>
+
+              <div className="mt-2 text-center font-mono text-[10px] text-slate-500">
+                {card.mock.footer}
+              </div>
+            </div>
           </div>
-        </Reveal>
+        </motion.div>
       </div>
-    </section>
+    </motion.div>
   );
 }
