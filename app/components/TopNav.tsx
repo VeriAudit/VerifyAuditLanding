@@ -69,7 +69,7 @@ export function TopNav() {
         {/* Right cluster: primary CTA + theme toggle */}
         <div className="flex items-center gap-2">
           <a
-            href="mailto:contact@veriaudit.com?subject=VeriAudit%20Product%20Inquiry%20%E2%80%94%20Book%20a%20Call"
+            href="mailto:Veriaudit.com@gmail.com?subject=VeriAudit%20Product%20Inquiry%20%E2%80%94%20Book%20a%20Call"
             className="inline-flex h-8 items-center justify-center rounded-full bg-ink px-3.5 text-xs font-medium text-canvas hover:bg-primary shadow-sm transition"
           >
             Book a Call

@@ -46,7 +46,7 @@ export function Hero() {
           <Reveal delay={0.2}>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
               <a
-                href="mailto:contact@veriaudit.com?subject=VeriAudit%20Product%20Walkthrough%20Request"
+                href="mailto:Veriaudit.com@gmail.com?subject=VeriAudit%20Product%20Walkthrough%20Request"
                 className="inline-flex h-12 items-center gap-2 justify-center rounded-full bg-[#163326] px-7 text-sm font-semibold text-white hover:bg-[#1f4735] shadow-[0_10px_25px_-5px_rgba(22,51,38,0.35)] transition-all hover:scale-[1.02]"
               >
                 <span>Book a Call</span>

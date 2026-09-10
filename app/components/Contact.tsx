@@ -65,7 +65,7 @@ export function Contact() {
             </p>
             <div className="mt-8">
               <a
-                href="mailto:contact@veriaudit.com?subject=VeriAudit%20Product%20Inquiry%20%E2%80%94%20Book%20a%20Call"
+                href="mailto:Veriaudit.com@gmail.com?subject=VeriAudit%20Product%20Inquiry%20%E2%80%94%20Book%20a%20Call"
                 className="inline-flex items-center gap-2 rounded-full bg-[#163326] px-7 py-3 text-sm font-semibold text-white hover:bg-[#1f4735] shadow-md hover:shadow-lg transition-all hover:scale-[1.02]"
               >
                 <span>Book a call</span>

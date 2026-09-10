@@ -207,7 +207,7 @@ export function Pricing() {
                   {/* CTA Button */}
                   <div className="mt-8 pt-4">
                     <a
-                      href={`mailto:contact@veriaudit.com?subject=Inquiry%20for%20${encodeURIComponent(
+                      href={`mailto:Veriaudit.com@gmail.com?subject=Inquiry%20for%20${encodeURIComponent(
                         t.label
                       )}`}
                       className={`w-full inline-flex items-center justify-center gap-2 rounded-full py-3 text-xs sm:text-sm font-semibold transition-all ${

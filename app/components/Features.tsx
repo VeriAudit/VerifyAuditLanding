@@ -220,75 +220,20 @@ export function Features() {
             </div>
           </Reveal>
 
-          {/* Windows-styled Window Frame */}
+          {/* Clean Video Player Container */}
           <Reveal delay={0.15}>
-            <div className="relative overflow-hidden rounded-xl border border-neutral-300 dark:border-neutral-700 bg-surface-card shadow-[0_24px_70px_-15px_rgba(0,0,0,0.25)]">
-              {/* Windows Title Bar */}
-              <div className="flex h-9 items-center justify-between border-b border-neutral-200 dark:border-neutral-800 bg-[#f3f3f3] dark:bg-[#202020] select-none">
-                {/* Left: Excel icon + Title */}
-                <div className="flex items-center gap-2.5 px-3">
-                  <div className="flex h-4 w-4 items-center justify-center rounded-[2px] bg-[#107c41] text-white font-bold text-[9px] shadow-sm">
-                    X
-                  </div>
-                  <span className="text-xs font-sans text-neutral-700 dark:text-neutral-300 font-medium">
-                    VeriAudit - Product Walkthrough.mp4 — Microsoft Excel
-                  </span>
-                </div>
-
-                {/* Right: Windows caption buttons */}
-                <div className="flex h-full items-stretch">
-                  <button
-                    type="button"
-                    aria-label="Minimize"
-                    className="inline-flex w-11 items-center justify-center text-neutral-600 dark:text-neutral-400 hover:bg-neutral-200 dark:hover:bg-neutral-700 hover:text-neutral-900 dark:hover:text-white transition-colors"
-                  >
-                    <svg width="10" height="1" viewBox="0 0 10 1" fill="currentColor">
-                      <rect width="10" height="1" />
-                    </svg>
-                  </button>
-
-                  <button
-                    type="button"
-                    aria-label="Maximize"
-                    className="inline-flex w-11 items-center justify-center text-neutral-600 dark:text-neutral-400 hover:bg-neutral-200 dark:hover:bg-neutral-700 hover:text-neutral-900 dark:hover:text-white transition-colors"
-                  >
-                    <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1">
-                      <rect x="0.5" y="0.5" width="9" height="9" />
-                    </svg>
-                  </button>
-
-                  <button
-                    type="button"
-                    aria-label="Close"
-                    className="inline-flex w-11 items-center justify-center text-neutral-600 dark:text-neutral-400 hover:bg-[#e81123] hover:text-white dark:hover:bg-[#e81123] dark:hover:text-white transition-colors"
-                  >
-                    <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.1">
-                      <path d="M1 1L9 9M9 1L1 9" />
-                    </svg>
-                  </button>
-                </div>
-              </div>
-
-              {/* Video Player Element */}
-              <div className="relative aspect-video w-full bg-black flex items-center justify-center">
+            <div className="relative overflow-hidden rounded-2xl border border-hairline bg-black shadow-[0_24px_70px_-15px_rgba(0,0,0,0.25)] ring-1 ring-black/10">
+              <div className="relative aspect-video w-full flex items-center justify-center">
                 <video
                   src={VIDEO_SRC}
                   controls
                   poster="/hero.png"
                   preload="metadata"
+                  playsInline
                   className="h-full w-full object-cover"
                 >
                   Your browser does not support the video tag.
                 </video>
-              </div>
-
-              {/* Excel-style Status Bar at bottom */}
-              <div className="flex items-center justify-between border-t border-neutral-200 dark:border-neutral-800 bg-[#f9f9f9] dark:bg-[#1a1a1a] px-3 py-1.5 text-[11px] font-sans text-neutral-500 dark:text-neutral-400">
-                <span className="flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-                  Ready · Add-in Active (ExcelApi 1.3+)
-                </span>
-                <span>100% · 1080p HD</span>
               </div>
             </div>
           </Reveal>

@@ -212,7 +212,7 @@ export function DeterministicCore() {
         <Reveal delay={0.2}>
           <div className="mt-14 text-center">
             <a
-              href="mailto:contact@veriaudit.com?subject=Deterministic%20Core%20Technical%20Whitepaper"
+              href="mailto:Veriaudit.com@gmail.com?subject=Deterministic%20Core%20Technical%20Whitepaper"
               className="inline-flex items-center gap-2 text-sm font-semibold text-emerald-300 hover:text-white transition-colors underline-offset-4 hover:underline"
             >
               <span>Request statutory whitepaper & ICAP rule execution specs</span>

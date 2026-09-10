@@ -7,7 +7,7 @@ import { ArrowRight, ArrowUp, Copy, Check, Mail, FileSpreadsheet, ShieldCheck } 
 
 export function Footer() {
   const [copied, setCopied] = useState(false);
-  const email = "contact@veriaudit.com";
+  const email = "Veriaudit.com@gmail.com";
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(email);
@@ -44,7 +44,7 @@ export function Footer() {
             {/* Direct Interactive Actions */}
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <a
-                href="mailto:contact@veriaudit.com?subject=VeriAudit%20Product%20Consultation%20%E2%80%94%20Book%20a%20Call"
+                href="mailto:Veriaudit.com@gmail.com?subject=VeriAudit%20Product%20Consultation%20%E2%80%94%20Book%20a%20Call"
                 className="inline-flex items-center gap-2 rounded-full bg-emerald-400 px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#163326] hover:bg-emerald-300 shadow-md transition-all"
               >
                 <span>Book a call</span>
@@ -126,7 +126,7 @@ export function Footer() {
               <ul className="mt-4 flex flex-col gap-2.5 text-sm">
                 <li>
                   <a
-                    href="mailto:contact@veriaudit.com?subject=Request%20Sample%20Excel%20Workbook%20(Schedule%20III)"
+                    href="mailto:Veriaudit.com@gmail.com?subject=Request%20Sample%20Excel%20Workbook%20(Schedule%20III)"
                     className="text-white/70 hover:text-white transition-colors inline-flex items-center gap-1.5"
                   >
                     <span>Sample Workbook (XLSX)</span>
@@ -135,7 +135,7 @@ export function Footer() {
                 </li>
                 <li>
                   <a
-                    href="mailto:contact@veriaudit.com?subject=Request%20ICAP%20Deterministic%20Methodology%20Memo"
+                    href="mailto:Veriaudit.com@gmail.com?subject=Request%20ICAP%20Deterministic%20Methodology%20Memo"
                     className="text-white/70 hover:text-white transition-colors"
                   >
                     ICAP Methodology Memo
@@ -143,7 +143,7 @@ export function Footer() {
                 </li>
                 <li>
                   <a
-                    href="mailto:contact@veriaudit.com?subject=Local%20OCR%20Security%20Architecture%20Pack"
+                    href="mailto:Veriaudit.com@gmail.com?subject=Local%20OCR%20Security%20Architecture%20Pack"
                     className="text-white/70 hover:text-white transition-colors"
                   >
                     Security Architecture Pack
@@ -151,7 +151,7 @@ export function Footer() {
                 </li>
                 <li>
                   <a
-                    href="mailto:contact@veriaudit.com?subject=Pakistani%20WHT%20Section%20153%20Catalog%20Rules"
+                    href="mailto:Veriaudit.com@gmail.com?subject=Pakistani%20WHT%20Section%20153%20Catalog%20Rules"
                     className="text-white/70 hover:text-white transition-colors"
                   >
                     Section 153 WHT Catalog
@@ -159,7 +159,7 @@ export function Footer() {
                 </li>
                 <li>
                   <a
-                    href="mailto:contact@veriaudit.com?subject=Request%20FBR%20IRIS%20CPR%20Parser%20Spec"
+                    href="mailto:Veriaudit.com@gmail.com?subject=Request%20FBR%20IRIS%20CPR%20Parser%20Spec"
                     className="text-white/70 hover:text-white transition-colors"
                   >
                     FBR IRIS CPR Specs
@@ -176,7 +176,7 @@ export function Footer() {
               <ul className="mt-4 flex flex-col gap-2.5 text-sm">
                 <li>
                   <a
-                    href="mailto:contact@veriaudit.com?subject=Schedule%20Partner-Level%20Walkthrough"
+                    href="mailto:Veriaudit.com@gmail.com?subject=Schedule%20Partner-Level%20Walkthrough"
                     className="text-white/70 hover:text-white transition-colors"
                   >
                     Partner Walkthrough
@@ -184,7 +184,7 @@ export function Footer() {
                 </li>
                 <li>
                   <a
-                    href="mailto:contact@veriaudit.com?subject=Multi-Partner%20Firm%20Volume%20Licensing"
+                    href="mailto:Veriaudit.com@gmail.com?subject=Multi-Partner%20Firm%20Volume%20Licensing"
                     className="text-white/70 hover:text-white transition-colors"
                   >
                     Volume Pooled Licensing
@@ -192,7 +192,7 @@ export function Footer() {
                 </li>
                 <li>
                   <a
-                    href="mailto:contact@veriaudit.com?subject=Office%20Add-in%20Deployment%20Support"
+                    href="mailto:Veriaudit.com@gmail.com?subject=Office%20Add-in%20Deployment%20Support"
                     className="text-white/70 hover:text-white transition-colors"
                   >
                     Add-in Manifest Setup
@@ -200,7 +200,7 @@ export function Footer() {
                 </li>
                 <li>
                   <a
-                    href="mailto:contact@veriaudit.com?subject=Custom%20Working%20Paper%20Template%20Integration"
+                    href="mailto:Veriaudit.com@gmail.com?subject=Custom%20Working%20Paper%20Template%20Integration"
                     className="text-white/70 hover:text-white transition-colors"
                   >
                     Custom Working Papers
