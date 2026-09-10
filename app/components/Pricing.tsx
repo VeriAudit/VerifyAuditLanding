@@ -6,7 +6,7 @@ import { Reveal } from "./Reveal";
 
 const tiers = [
   {
-    label: "Solo / Boutique Practice",
+    label: "Solo Practice",
     entities: "10",
     entitiesUnit: "audit entities",
     price: "₨ 30,000",
@@ -23,7 +23,7 @@ const tiers = [
     featured: false,
   },
   {
-    label: "Growing Firm",
+    label: "Professional (Pro)",
     badge: "Most Popular · Recommended",
     entities: "25",
     entitiesUnit: "audit entities",
@@ -32,46 +32,30 @@ const tiers = [
     perEntity: "₨ 2,500 per entity",
     desc: "Our most popular tier for expanding audit firms handling multiple concurrent engagements.",
     features: [
-      "Everything in Solo / Boutique",
+      "Everything in Solo Practice",
       "Multi-user engagement sharing",
       "4-tier auto-matching engine",
       "Executive exception memos (PDF)",
       "Priority WhatsApp & partner phone support",
       "Automated FBR IRIS Section 153 checks",
     ],
-    featured: true, // Dramatic deep green card jumping out!
+    featured: true, // Pro card in the middle with glowing border & lighter background
   },
   {
-    label: "Mid-size Practice",
-    entities: "50",
+    label: "Enterprise Practice",
+    entities: "50 - 100+",
     entitiesUnit: "audit entities",
     price: "₨ 1,12,500",
     priceUnit: "/ year",
-    perEntity: "₨ 2,250 per entity",
-    desc: "Designed for mid-market assurance practices handling complex groups and branch networks.",
+    perEntity: "Starting ₨ 2,250 / entity",
+    desc: "Designed for mid-market and multi-partner assurance practices with volume pooled licensing.",
     features: [
-      "Everything in Growing Firm",
+      "Everything in Professional",
+      "Firm-wide volume pooled licensing",
       "Custom tax rate & WHT rules",
       "Historical audit trail exports",
-      "Custom lead schedule templates",
-      "Dedicated onboarding manager",
-    ],
-    featured: false,
-  },
-  {
-    label: "Multi-partner Firm",
-    entities: "100",
-    entitiesUnit: "audit entities",
-    price: "₨ 2,10,000",
-    priceUnit: "/ year",
-    perEntity: "₨ 2,100 per entity",
-    desc: "For large partnership practices requiring high entity volumes and firm-wide compliance controls.",
-    features: [
-      "Everything in Mid-size Practice",
-      "Firm-wide volume pooled licensing",
-      "Custom ERP integration assistance",
       "EQR sign-off compliance blocks",
-      "Quarterly regulatory update packs",
+      "Dedicated onboarding manager",
     ],
     featured: false,
   },
@@ -88,25 +72,25 @@ const inclusions = [
 
 export function Pricing() {
   return (
-    <section id="pricing" className="bg-canvas border-b border-hairline py-24 sm:py-32 scroll-mt-12">
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
+    <section id="pricing" className="bg-canvas border-b border-hairline py-[100px] scroll-mt-12">
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
         {/* Header Block */}
-        <div className="mb-16 max-w-3xl">
+        <div className="mx-auto max-w-3xl text-center">
           <Reveal>
-            <span className="mb-sm inline-block font-mono text-xs uppercase tracking-[0.2em] font-bold text-primary">
+            <span className="mb-sm inline-block font-sans text-xs uppercase tracking-[0.1em] font-semibold text-primary">
               The Solution · Licensing
             </span>
-            <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl text-ink font-normal leading-[1.05] tracking-tight">
-              discover our products
+            <h2 className="font-sans text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.15] tracking-[-0.02em] text-ink">
+              Transparent, Audit-Ready Pricing.
             </h2>
-            <p className="mt-4 text-base sm:text-lg leading-relaxed text-body max-w-2xl font-medium">
+            <p className="mx-auto mt-4 max-w-[600px] text-base sm:text-lg leading-[1.6] text-body font-normal">
               Audit is already complicated. We kept pricing simple: flat annual licensing with no per-seat games, unlimited users, and local execution.
             </p>
           </Reveal>
         </div>
 
-        {/* 4 Cards Grid with Featured Card Elevated & Scaled */}
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 xl:gap-7 items-stretch pt-4">
+        {/* 3 Cards Grid with Pro Card in Center with Lighter Background & Glowing Border */}
+        <div className="mx-auto mt-14 grid max-w-6xl grid-cols-1 gap-8 md:grid-cols-3 items-stretch">
           {tiers.map((t, idx) => {
             const isFeatured = t.featured;
 
@@ -115,14 +99,14 @@ export function Pricing() {
                 <div
                   className={`relative flex h-full flex-col justify-between rounded-3xl transition-all duration-300 ${
                     isFeatured
-                      ? "bg-[#163326] text-white p-7 sm:p-8 xl:-translate-y-4 xl:scale-105 shadow-[0_28px_70px_-10px_rgba(22,51,38,0.5)] border-2 border-emerald-400 ring-4 ring-emerald-500/20 z-20"
-                      : "bg-surface-card text-ink p-6 sm:p-7 border border-hairline shadow-sm hover:shadow-md z-10"
+                      ? "bg-[#183a2c] dark:bg-[#1a3d2e] text-white p-7 sm:p-8 md:-translate-y-3 md:scale-[1.03] shadow-[0_20px_50px_rgba(20,184,166,0.3)] border-2 border-[#14B8A6] ring-4 ring-[#14B8A6]/20 z-20"
+                      : "bg-surface-card text-ink p-6 sm:p-8 border border-hairline shadow-md hover:border-slate-400/40 z-10"
                   }`}
                 >
-                  {/* Floating Recommended Pill on Featured Card */}
+                  {/* Floating Recommended Pill on Featured Pro Card */}
                   {isFeatured && (
-                    <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-emerald-400 px-4 py-1 text-[11px] font-bold uppercase tracking-wider text-[#163326] shadow-md flex items-center gap-1.5">
-                      <Sparkles size={12} className="fill-[#163326]" />
+                    <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#14B8A6] px-4 py-1 text-[11px] font-bold uppercase tracking-wider text-[#042F2E] shadow-md flex items-center gap-1.5">
+                      <Sparkles size={12} className="fill-[#042F2E]" />
                       <span>{t.badge}</span>
                     </div>
                   )}
@@ -130,18 +114,18 @@ export function Pricing() {
                   <div>
                     {/* Tier Name */}
                     <div
-                      className={`font-mono text-xs uppercase tracking-wider font-bold ${
-                        isFeatured ? "text-emerald-300" : "text-primary"
+                      className={`font-sans text-xs uppercase tracking-[0.1em] font-semibold ${
+                        isFeatured ? "text-teal-300" : "text-primary"
                       }`}
                     >
                       {t.label}
                     </div>
 
-                    {/* Price */}
+                    {/* Monospace Price for Technical Precision */}
                     <div className="mt-4 flex items-baseline gap-1.5">
                       <span
-                        className={`font-display font-normal ${
-                          isFeatured ? "text-5xl text-white" : "text-4xl text-ink"
+                        className={`font-mono font-bold tracking-tight ${
+                          isFeatured ? "text-4xl sm:text-[42px] text-white" : "text-3xl sm:text-[38px] text-ink"
                         }`}
                       >
                         {t.price}
@@ -158,7 +142,7 @@ export function Pricing() {
                     {/* Volume subline */}
                     <div
                       className={`mt-1 font-mono text-[11px] font-semibold ${
-                        isFeatured ? "text-emerald-300" : "text-muted"
+                        isFeatured ? "text-teal-300" : "text-muted"
                       }`}
                     >
                       {t.entities} {t.entitiesUnit} · {t.perEntity}
@@ -166,8 +150,8 @@ export function Pricing() {
 
                     {/* Description */}
                     <p
-                      className={`mt-3.5 text-xs sm:text-sm leading-relaxed ${
-                        isFeatured ? "text-white/85 font-medium" : "text-body"
+                      className={`mt-3.5 text-xs sm:text-sm leading-[1.6] font-normal ${
+                        isFeatured ? "text-white/85" : "text-body"
                       }`}
                     >
                       {t.desc}
@@ -187,7 +171,7 @@ export function Pricing() {
                             size={16}
                             strokeWidth={2.5}
                             className={`mt-0.5 shrink-0 ${
-                              isFeatured ? "text-emerald-400" : "text-primary"
+                              isFeatured ? "text-[#14B8A6]" : "text-primary"
                             }`}
                           />
                           <span
@@ -210,14 +194,14 @@ export function Pricing() {
                       href={`mailto:Veriaudit.com@gmail.com?subject=Inquiry%20for%20${encodeURIComponent(
                         t.label
                       )}`}
-                      className={`w-full inline-flex items-center justify-center gap-2 rounded-full py-3 text-xs sm:text-sm font-semibold transition-all ${
+                      className={`w-full inline-flex items-center justify-center gap-2 rounded-full py-3 text-xs sm:text-sm transition-all ${
                         isFeatured
-                          ? "bg-emerald-400 text-[#163326] hover:bg-emerald-300 shadow-md hover:shadow-lg font-bold"
-                          : "bg-ink text-canvas hover:bg-primary shadow-xs hover:scale-[1.02]"
+                          ? "bg-[#14B8A6] text-[#042F2E] hover:bg-[#2DD4BF] shadow-[0_0_20px_rgba(20,184,166,0.45)] font-bold hover:scale-[1.02]"
+                          : "bg-ink text-canvas hover:bg-primary shadow-xs hover:scale-[1.02] font-semibold"
                       }`}
                     >
                       <span>Book a call</span>
-                      <ArrowRight size={14} />
+                      <ArrowRight size={14} className={isFeatured ? "stroke-[2.5]" : ""} />
                     </a>
                   </div>
                 </div>
@@ -245,6 +229,8 @@ export function Pricing() {
             <span>All features in every plan.</span>
             <span className="mx-2" aria-hidden="true">·</span>
             <span>Free trial covers your first entity audit.</span>
+            <span className="mx-2 hidden sm:inline" aria-hidden="true">·</span>
+            <span className="block sm:inline mt-1 sm:mt-0 text-primary">Need 100+ entities? Volume pooled licensing available.</span>
           </div>
         </Reveal>
       </div>

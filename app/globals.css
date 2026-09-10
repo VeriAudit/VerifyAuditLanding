@@ -29,16 +29,16 @@
   --hairline: #E0DED7;
   --hairline-soft: #ECEAE3;
 
-  /* Text — near-black primary + muted olive-grey secondary */
-  --ink: #1C1C1A;
-  --body-strong: #2A2A28;
-  --body: #4A4E47;
-  --muted: #6B7068;
-  --muted-soft: #8E948B;
+  /* Text — very dark gray primary (#111827) + readable secondary (#1F2937 / #374151) */
+  --ink: #111827;
+  --body-strong: #1F2937;
+  --body: #374151;
+  --muted: #4B5563;
+  --muted-soft: #6B7280;
 
   --on-primary: #ffffff;
-  --on-dark: #F7F6F2;
-  --on-dark-soft: #C5CCC7;
+  --on-dark: #F9FAFB;
+  --on-dark-soft: #D1D5DB;
 
   /* Semantic */
   --success: #217346;
@@ -61,14 +61,14 @@
   --hairline: #2a332d;
   --hairline-soft: #202722;
 
-  --ink: #F7F6F2;
-  --body-strong: #ECEAE3;
-  --body: #C5CCC7;
-  --muted: #8E948B;
-  --muted-soft: #6B7068;
+  --ink: #F9FAFB;
+  --body-strong: #F3F4F6;
+  --body: #D1D5DB;
+  --muted: #9CA3AF;
+  --muted-soft: #6B7280;
 
-  --on-dark: #F7F6F2;
-  --on-dark-soft: #C5CCC7;
+  --on-dark: #F9FAFB;
+  --on-dark-soft: #D1D5DB;
 
   /* Excel-green brand */
   --primary: #217346;
@@ -90,10 +90,21 @@ body {
 }
 
 body {
-  font-family: var(--font-body), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
   font-size: 16px;
-  line-height: 1.55;
+  line-height: 1.6;
   font-weight: 400;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 700;
 }
 
 /* Smooth theme transition on color tokens (not on transform/opacity, to keep

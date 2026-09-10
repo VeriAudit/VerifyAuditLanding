@@ -12,7 +12,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-[#10241b] text-white/80 py-16 sm:py-20 border-t border-white/10">
+    <footer className="bg-[#10241b] text-white/80 py-[100px] border-t border-white/10">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.3fr_2.7fr]">
           {/* Left Column: Brand + Direct Action */}
@@ -37,10 +37,10 @@ export function Footer() {
             <div className="mt-6">
               <a
                 href={`mailto:${email}?subject=VeriAudit%20Product%20Consultation%20%E2%80%94%20Book%20a%20Call`}
-                className="inline-flex items-center gap-2 rounded-full bg-emerald-400 px-6 py-2.5 text-xs sm:text-sm font-semibold text-[#163326] hover:bg-emerald-300 shadow-md transition-all hover:scale-[1.02]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#14B8A6] px-6 py-2.5 text-xs sm:text-sm font-bold text-[#042F2E] hover:bg-[#2DD4BF] shadow-[0_0_20px_rgba(20,184,166,0.4)] transition-all hover:scale-[1.02]"
               >
                 <span>Book a call</span>
-                <ArrowRight size={14} />
+                <ArrowRight size={14} className="stroke-[2.5]" />
               </a>
             </div>
 
@@ -54,7 +54,7 @@ export function Footer() {
           <div className="grid grid-cols-1 gap-8 sm:grid-cols-3">
             {/* Column 1: Page Navigation */}
             <div>
-              <h4 className="text-xs font-mono font-bold uppercase tracking-[0.16em] text-emerald-300">
+              <h4 className="text-xs font-semibold uppercase tracking-[0.1em] text-emerald-300">
                 Navigation
               </h4>
               <ul className="mt-4 flex flex-col gap-2.5 text-sm">
@@ -78,7 +78,7 @@ export function Footer() {
 
             {/* Column 2: Audit Resources & Inquiries */}
             <div>
-              <h4 className="text-xs font-mono font-bold uppercase tracking-[0.16em] text-emerald-300">
+              <h4 className="text-xs font-semibold uppercase tracking-[0.1em] text-emerald-300">
                 Audit Resources
               </h4>
               <ul className="mt-4 flex flex-col gap-2.5 text-sm">
@@ -128,7 +128,7 @@ export function Footer() {
 
             {/* Column 3: Firm Consultation */}
             <div>
-              <h4 className="text-xs font-mono font-bold uppercase tracking-[0.16em] text-emerald-300">
+              <h4 className="text-xs font-semibold uppercase tracking-[0.1em] text-emerald-300">
                 Firm Consultation
               </h4>
               <ul className="mt-4 flex flex-col gap-2.5 text-sm">

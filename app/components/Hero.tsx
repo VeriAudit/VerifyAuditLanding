@@ -29,7 +29,7 @@ export function Hero() {
   }, []);
 
   return (
-    <section className="relative isolate overflow-hidden bg-canvas text-ink pt-28 pb-20 sm:pt-36 sm:pb-28">
+    <section className="relative isolate overflow-hidden bg-canvas text-ink pt-32 pb-[100px] sm:pt-36 sm:pb-[100px]">
       {/* Subtle background radial dot pattern */}
       <div
         aria-hidden="true"
@@ -46,33 +46,33 @@ export function Hero() {
         {/* Top Centered Editorial Header Block */}
         <div className="mx-auto max-w-5xl text-center">
           <Reveal delay={0}>
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-600/20 bg-emerald-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-emerald-800 dark:text-emerald-300">
+            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-600/20 bg-emerald-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.1em] text-emerald-800 dark:text-emerald-300">
               <Sparkles className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
               <span>Assurance Technology for Modern Auditors</span>
             </div>
           </Reveal>
 
           <Reveal delay={0.08}>
-            <h1 className="mt-6 font-display text-5xl sm:text-6xl md:text-7xl lg:text-[80px] font-normal leading-[1.0] tracking-tight text-ink">
+            <h1 className="mt-6 font-sans text-5xl sm:text-6xl md:text-7xl lg:text-[88px] xl:text-[94px] font-extrabold leading-[1.08] tracking-[-0.02em] text-ink">
               Financial Audit Assurance. Engineered for Microsoft Excel.
             </h1>
           </Reveal>
 
           <Reveal delay={0.14}>
-            <p className="mx-auto mt-6 max-w-3xl text-base sm:text-lg md:text-xl leading-relaxed text-body font-medium">
+            <p className="mx-auto mt-6 max-w-[600px] text-base sm:text-lg md:text-xl leading-[1.6] text-body font-normal">
               Veri Audit helps audit firms and finance teams review large volumes of financial data faster. It extracts information from invoices and documents, reconciles transactions, detects anomalies, applies audit rules, and integrates with Excel. Auditors remain in control by reviewing and verifying data.
             </p>
           </Reveal>
 
-          {/* Action CTA */}
+          {/* Action CTA with High-Contrast Distinct Accent Color (#14B8A6 Teal) */}
           <Reveal delay={0.2}>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
               <a
                 href="mailto:Veriaudit.com@gmail.com?subject=VeriAudit%20Product%20Walkthrough%20Request"
-                className="inline-flex h-12 items-center gap-2 justify-center rounded-full bg-[#163326] px-8 text-sm font-semibold text-white hover:bg-[#1f4735] shadow-[0_10px_25px_-5px_rgba(22,51,38,0.35)] transition-all hover:scale-[1.02]"
+                className="inline-flex h-12 items-center gap-2 justify-center rounded-full bg-[#14B8A6] px-8 text-sm font-bold text-[#042F2E] hover:bg-[#2DD4BF] shadow-[0_0_25px_rgba(20,184,166,0.45)] hover:shadow-[0_0_35px_rgba(20,184,166,0.65)] transition-all hover:scale-[1.03]"
               >
                 <span>Book a Call</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4 stroke-[2.5]" aria-hidden="true" />
               </a>
             </div>
           </Reveal>

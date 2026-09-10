@@ -34,8 +34,8 @@ const config: Config = {
         "accent-amber": "var(--accent-amber)",
       },
       fontFamily: {
-        display: ["var(--font-display)", "Garamond", "Times New Roman", "serif"],
-        sans: ["var(--font-body)", "system-ui", "-apple-system", "Segoe UI", "Roboto", "sans-serif"],
+        display: ["var(--font-inter)", "system-ui", "-apple-system", "sans-serif"],
+        sans: ["var(--font-inter)", "system-ui", "-apple-system", "sans-serif"],
         mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       borderRadius: {
