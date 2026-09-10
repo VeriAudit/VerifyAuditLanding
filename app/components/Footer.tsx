@@ -1,19 +1,11 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, ArrowUp, Copy, Check, Mail, ShieldCheck } from "lucide-react";
+import { ArrowRight, ArrowUp, ShieldCheck } from "lucide-react";
 
 export function Footer() {
-  const [copied, setCopied] = useState(false);
   const email = "Veriaudit.com@gmail.com";
-
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText(email);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2200);
-  };
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -23,7 +15,7 @@ export function Footer() {
     <footer className="bg-[#10241b] text-white/80 py-16 sm:py-20 border-t border-white/10">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.3fr_2.7fr]">
-          {/* Left Column: Brand + Direct Actions */}
+          {/* Left Column: Brand + Direct Action */}
           <div>
             <Link href="/" className="inline-flex items-center gap-2.5 text-white hover:opacity-90 transition">
               <Image
@@ -41,42 +33,14 @@ export function Footer() {
               Automated audit evidence, reconciliation, and ISA-compliant working papers inside Microsoft Excel. Auditors remain in full control.
             </p>
 
-            {/* Premium Direct Email Display with Copy Icon + Book a Call CTA */}
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-2 backdrop-blur-sm">
-                <Mail className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
-                <a
-                  href={`mailto:${email}`}
-                  className="font-mono text-xs text-white/90 hover:text-emerald-300 transition-colors"
-                >
-                  {email}
-                </a>
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  className="ml-1 inline-flex h-6 w-6 items-center justify-center rounded-full text-white/60 hover:text-white hover:bg-white/15 transition-all"
-                  aria-label="Copy email address"
-                  title="Copy to clipboard"
-                >
-                  {copied ? (
-                    <Check size={13} className="text-emerald-300" />
-                  ) : (
-                    <Copy size={13} />
-                  )}
-                </button>
-                {copied && (
-                  <span className="text-[10px] font-mono font-semibold text-emerald-300 pr-1">
-                    Copied!
-                  </span>
-                )}
-              </div>
-
+            {/* Direct Book a Call CTA */}
+            <div className="mt-6">
               <a
                 href={`mailto:${email}?subject=VeriAudit%20Product%20Consultation%20%E2%80%94%20Book%20a%20Call`}
-                className="inline-flex items-center gap-1.5 rounded-full bg-emerald-400 px-4 py-2 text-xs font-semibold text-[#163326] hover:bg-emerald-300 shadow-sm transition-all hover:scale-[1.02]"
+                className="inline-flex items-center gap-2 rounded-full bg-emerald-400 px-6 py-2.5 text-xs sm:text-sm font-semibold text-[#163326] hover:bg-emerald-300 shadow-md transition-all hover:scale-[1.02]"
               >
                 <span>Book a call</span>
-                <ArrowRight size={13} />
+                <ArrowRight size={14} />
               </a>
             </div>
 

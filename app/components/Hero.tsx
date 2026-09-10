@@ -1,10 +1,33 @@
 "use client";
 
+import React from "react";
 import Image from "next/image";
 import { ArrowRight, Sparkles, CheckCircle2 } from "lucide-react";
 import { Reveal } from "./Reveal";
 
 export function Hero() {
+  const videoRef = React.useRef<HTMLVideoElement>(null);
+
+  React.useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    // Autoplay when in view, pause when scrolled past or above it
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0.15 }
+    );
+
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section className="relative isolate overflow-hidden bg-canvas text-ink pt-28 pb-20 sm:pt-36 sm:pb-28">
       {/* Subtle background radial dot pattern */}
@@ -75,44 +98,13 @@ export function Hero() {
           </Reveal>
         </div>
 
-        {/* Hero Video Showcase — Directly positioned after Hero with Autoplay, Muted, Loop & No Controls */}
+        {/* Clean Video Showcase — Just the video, auto-pauses when scrolled past or above */}
         <Reveal delay={0.3} className="mt-12 sm:mt-16">
-          <div className="relative mx-auto max-w-6xl overflow-hidden rounded-2xl border-2 border-[#163326]/20 bg-[#11241b] shadow-[0_36px_100px_-20px_rgba(22,51,38,0.35)] ring-1 ring-black/20">
-            {/* Windows 11 / Excel App Chrome Title Bar */}
-            <div className="flex items-center justify-between border-b border-white/10 bg-[#0c1a13] px-4 py-2.5 text-xs text-white/70">
-              <div className="flex items-center gap-3">
-                <div className="flex items-center gap-1.5">
-                  <span className="h-3 w-3 rounded-full bg-rose-500/80" />
-                  <span className="h-3 w-3 rounded-full bg-amber-500/80" />
-                  <span className="h-3 w-3 rounded-full bg-emerald-500/80" />
-                </div>
-                <div className="hidden sm:flex items-center gap-2 pl-2 border-l border-white/10">
-                  <span className="rounded bg-emerald-700/60 px-1.5 py-0.5 text-[10px] font-bold text-emerald-200">
-                    XLSX
-                  </span>
-                  <span className="font-mono text-[11px] text-white/80 truncate">
-                    VeriAudit_WorkingPaper_ScheduleIII_FY24.xlsx — Excel
-                  </span>
-                </div>
-              </div>
-
-              {/* Status indicator badges */}
-              <div className="flex items-center gap-2 font-mono text-[10px]">
-                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-950 px-2 py-0.5 text-emerald-300 border border-emerald-500/30">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  Live Product Walkthrough
-                </span>
-                <span className="hidden md:inline-flex items-center gap-1 rounded-full bg-white/10 px-2 py-0.5 text-white/80">
-                  100% Local Execution
-                </span>
-              </div>
-            </div>
-
-            {/* Seamless Auto-playing Demo Video without Controls */}
-            <div className="relative aspect-video w-full bg-[#0e2118] overflow-hidden">
+          <div className="relative mx-auto max-w-6xl overflow-hidden rounded-2xl border border-hairline bg-black shadow-[0_36px_100px_-20px_rgba(22,51,38,0.25)] ring-1 ring-black/10">
+            <div className="relative aspect-video w-full overflow-hidden bg-black">
               <video
+                ref={videoRef}
                 src="/demo.mp4"
-                autoPlay
                 loop
                 muted
                 playsInline
