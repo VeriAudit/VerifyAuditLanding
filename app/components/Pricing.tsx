@@ -9,14 +9,15 @@ const tiers = [
     label: "Solo / Boutique Practice",
     entities: "10",
     entitiesUnit: "audit entities",
-    price: "₨ 8,000",
+    price: "₨ 30,000",
     priceUnit: "/ month",
-    perEntity: "₨ 800 per entity",
+    perEntity: "₨ 3,000 per entity",
+    scanLimit: "800 scans / entity",
     desc: "For independent audit practitioners managing up to 10 entities per month.",
     features: [
+      "800 document scans per entity",
       "Full Microsoft Excel Add-in access",
       "Google Gemini API key integration",
-      "Document scans allocated per entity",
       "No Tesseract setup required",
       "Exact & WHT reconciliation",
       "All 7 forensic anomaly scanners",
@@ -29,13 +30,14 @@ const tiers = [
     badge: "Most Popular · Recommended",
     entities: "25",
     entitiesUnit: "audit entities",
-    price: "₨ 40,000",
+    price: "₨ 1,25,000",
     priceUnit: "/ month",
-    perEntity: "₨ 1,600 per entity",
+    perEntity: "₨ 5,000 per entity",
+    scanLimit: "1,600 scans / entity",
     desc: "Designed for expanding SME audit firms and medium practices handling multiple concurrent engagements.",
     features: [
+      "1,600 document scans per entity",
       "Everything in Solo / Boutique",
-      "Higher Gemini API scan quota per entity",
       "Multi-user engagement sharing",
       "4-tier auto-matching engine",
       "Executive exception memos (PDF)",
@@ -51,10 +53,11 @@ const tiers = [
     price: "Custom",
     priceUnit: "",
     perEntity: "Tailored monthly volume",
+    scanLimit: "Custom / pooled scans",
     desc: "For large partnership practices, enterprise networks, and bespoke volume requirements.",
     features: [
+      "Custom / pooled scans per entity",
       "Everything in SMEs & Medium Firms",
-      "Custom / pooled Gemini API scan quotas",
       "Firm-wide volume pooled licensing",
       "Custom ERP integration assistance",
       "EQR sign-off compliance blocks",
@@ -147,11 +150,22 @@ export function Pricing() {
 
                     {/* Volume subline */}
                     <div
-                      className={`mt-1 font-mono text-[11px] font-semibold ${
+                      className={`mt-1 flex flex-wrap items-center gap-1.5 font-mono text-[11px] font-semibold ${
                         isFeatured ? "text-emerald-300" : "text-muted"
                       }`}
                     >
-                      {t.entities} {t.entitiesUnit} · {t.perEntity}
+                      <span>{t.entities} {t.entitiesUnit} · {t.perEntity}</span>
+                      {t.scanLimit && (
+                        <span
+                          className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${
+                            isFeatured
+                              ? "bg-emerald-400/20 text-emerald-200 border border-emerald-400/30"
+                              : "bg-primary/10 text-primary border border-primary/20"
+                          }`}
+                        >
+                          {t.scanLimit}
+                        </span>
+                      )}
                     </div>
 
                     {/* Description */}
