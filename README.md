@@ -2,7 +2,7 @@
 
 Marketing landing page for **VeriAudit** — an Excel add-in for Pakistani audit teams that imports PDF bank statements, scanned invoices, WHT challans and runs local OCR (Tesseract) + LLM parsing (Groq) to write structured rows straight into the workbook.
 
-This is the marketing site. The actual product code lives in the [DataClearance](https://github.com/MuhammadMustafa18/dataclearance) repo.
+This is the marketing site. The actual product code lives in the [DataClearance](https://github.com/MuhammadMustafa18/dataclearance) repository.
 
 ## Stack
 
