@@ -65,7 +65,7 @@ export function Footer() {
                 </li>
                 <li>
                   <Link href="#pricing" className="text-white/70 hover:text-white transition-colors">
-                    Annual Plans & Pricing
+                    Monthly Plans & Pricing
                   </Link>
                 </li>
                 <li>

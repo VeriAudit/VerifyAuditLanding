@@ -54,7 +54,7 @@ export function Hero() {
 
           <Reveal delay={0.08}>
             <h1 className="mt-6 font-sans text-5xl sm:text-6xl md:text-7xl lg:text-[88px] xl:text-[94px] font-extrabold leading-[1.08] tracking-[-0.02em] text-ink">
-              Financial Audit Assurance. Engineered for Microsoft Excel.
+              AI Powered Audit Automation
             </h1>
           </Reveal>
 
@@ -104,7 +104,7 @@ export function Hero() {
             <div className="relative aspect-video w-full overflow-hidden bg-black">
               <video
                 ref={videoRef}
-                src="/demo.mp4"
+                src="/Demo_VeriAudit.mp4"
                 loop
                 muted
                 playsInline

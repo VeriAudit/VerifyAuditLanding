@@ -10,9 +10,9 @@ const tiers = [
     entities: "10",
     entitiesUnit: "audit entities",
     price: "₨ 30,000",
-    priceUnit: "/ year",
+    priceUnit: "/ month",
     perEntity: "₨ 3,000 per entity",
-    desc: "For independent audit practitioners managing up to 10 entities per year.",
+    desc: "For independent audit practitioners managing up to 10 entities per month.",
     features: [
       "Full Microsoft Excel Add-in access",
       "Unlimited local Tesseract OCR",
@@ -28,7 +28,7 @@ const tiers = [
     entities: "25",
     entitiesUnit: "audit entities",
     price: "₨ 62,500",
-    priceUnit: "/ year",
+    priceUnit: "/ month",
     perEntity: "₨ 2,500 per entity",
     desc: "Our most popular tier for expanding audit firms handling multiple concurrent engagements.",
     features: [
@@ -46,7 +46,7 @@ const tiers = [
     entities: "50",
     entitiesUnit: "audit entities",
     price: "₨ 1,12,500",
-    priceUnit: "/ year",
+    priceUnit: "/ month",
     perEntity: "₨ 2,250 per entity",
     desc: "Designed for mid-market assurance practices handling complex groups and branch networks.",
     features: [
@@ -63,7 +63,7 @@ const tiers = [
     entities: "100",
     entitiesUnit: "audit entities",
     price: "₨ 2,10,000",
-    priceUnit: "/ year",
+    priceUnit: "/ month",
     perEntity: "₨ 2,100 per entity",
     desc: "For large partnership practices requiring high entity volumes and firm-wide compliance controls.",
     features: [
@@ -100,7 +100,7 @@ export function Pricing() {
               discover our products
             </h2>
             <p className="mt-4 text-base sm:text-lg leading-relaxed text-body max-w-2xl font-medium">
-              Audit is already complicated. We kept pricing simple: flat annual licensing with no per-seat games, unlimited users, and local execution.
+              Audit is already complicated. We kept pricing simple: flat monthly licensing with no per-seat games, unlimited users, and local execution.
             </p>
           </Reveal>
         </div>
