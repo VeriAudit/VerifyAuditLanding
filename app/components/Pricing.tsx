@@ -23,14 +23,14 @@ const tiers = [
     featured: false,
   },
   {
-    label: "Growing Firm",
+    label: "SMEs & Medium Firms",
     badge: "Most Popular · Recommended",
     entities: "25",
     entitiesUnit: "audit entities",
-    price: "₨ 62,500",
+    price: "₨ 1,25,000",
     priceUnit: "/ month",
-    perEntity: "₨ 2,500 per entity",
-    desc: "Our most popular tier for expanding audit firms handling multiple concurrent engagements.",
+    perEntity: "₨ 5,000 per entity",
+    desc: "Designed for expanding SME audit firms and medium practices handling multiple concurrent engagements.",
     features: [
       "Everything in Solo / Boutique",
       "Multi-user engagement sharing",
@@ -42,36 +42,20 @@ const tiers = [
     featured: true, // Dramatic deep green card jumping out!
   },
   {
-    label: "Mid-size Practice",
-    entities: "50",
+    label: "Enterprise",
+    entities: "Custom",
     entitiesUnit: "audit entities",
-    price: "₨ 1,12,500",
-    priceUnit: "/ month",
-    perEntity: "₨ 2,250 per entity",
-    desc: "Designed for mid-market assurance practices handling complex groups and branch networks.",
+    price: "Custom",
+    priceUnit: "",
+    perEntity: "Tailored monthly volume",
+    desc: "For large partnership practices, enterprise networks, and bespoke volume requirements.",
     features: [
-      "Everything in Growing Firm",
-      "Custom tax rate & WHT rules",
-      "Historical audit trail exports",
-      "Custom lead schedule templates",
-      "Dedicated onboarding manager",
-    ],
-    featured: false,
-  },
-  {
-    label: "Multi-partner Firm",
-    entities: "100",
-    entitiesUnit: "audit entities",
-    price: "₨ 2,10,000",
-    priceUnit: "/ month",
-    perEntity: "₨ 2,100 per entity",
-    desc: "For large partnership practices requiring high entity volumes and firm-wide compliance controls.",
-    features: [
-      "Everything in Mid-size Practice",
+      "Everything in SMEs & Medium Firms",
       "Firm-wide volume pooled licensing",
       "Custom ERP integration assistance",
       "EQR sign-off compliance blocks",
       "Quarterly regulatory update packs",
+      "Dedicated account manager & SLA",
     ],
     featured: false,
   },
@@ -105,8 +89,8 @@ export function Pricing() {
           </Reveal>
         </div>
 
-        {/* 4 Cards Grid with Featured Card Elevated & Scaled */}
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 xl:gap-7 items-stretch pt-4">
+        {/* 3 Cards Grid with Featured Card Elevated & Scaled */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch pt-4 max-w-6xl mx-auto">
           {tiers.map((t, idx) => {
             const isFeatured = t.featured;
 
@@ -115,7 +99,7 @@ export function Pricing() {
                 <div
                   className={`relative flex h-full flex-col justify-between rounded-3xl transition-all duration-300 ${
                     isFeatured
-                      ? "bg-[#163326] text-white p-7 sm:p-8 xl:-translate-y-4 xl:scale-105 shadow-[0_28px_70px_-10px_rgba(22,51,38,0.5)] border-2 border-emerald-400 ring-4 ring-emerald-500/20 z-20"
+                      ? "bg-[#163326] text-white p-7 sm:p-8 lg:-translate-y-4 lg:scale-105 shadow-[0_28px_70px_-10px_rgba(22,51,38,0.5)] border-2 border-emerald-400 ring-4 ring-emerald-500/20 z-20"
                       : "bg-surface-card text-ink p-6 sm:p-7 border border-hairline shadow-sm hover:shadow-md z-10"
                   }`}
                 >
@@ -146,13 +130,15 @@ export function Pricing() {
                       >
                         {t.price}
                       </span>
-                      <span
-                        className={`text-xs font-medium ${
-                          isFeatured ? "text-white/70" : "text-muted"
-                        }`}
-                      >
-                        {t.priceUnit}
-                      </span>
+                      {t.priceUnit ? (
+                        <span
+                          className={`text-xs font-medium ${
+                            isFeatured ? "text-white/70" : "text-muted"
+                          }`}
+                        >
+                          {t.priceUnit}
+                        </span>
+                      ) : null}
                     </div>
 
                     {/* Volume subline */}
