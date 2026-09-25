@@ -82,7 +82,7 @@ export function Hero() {
             <div className="mt-8 flex flex-wrap items-center justify-center gap-6 text-xs text-muted">
               <span className="inline-flex items-center gap-1.5 font-medium">
                 <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
-                Zero Cloud Uploads · 100% Local OCR
+                Google Gemini API Powered · No Tesseract Needed
               </span>
               <span className="hidden sm:inline" aria-hidden="true">·</span>
               <span className="inline-flex items-center gap-1.5 font-medium">

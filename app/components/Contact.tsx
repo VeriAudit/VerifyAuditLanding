@@ -13,7 +13,7 @@ type FaqItem = {
 const faqs: FaqItem[] = [
   {
     q: "Does VeriAudit send client financial data to public cloud servers?",
-    a: "No. Document parsing and OCR extraction run 100% locally on your workstation using Tesseract 5.x in an isolated subprocess. For optional LLM parsing, only sanitized text fields are transmitted via encrypted API endpoints with zero data retention and zero training on your client data.",
+    a: "Document parsing and data extraction run directly through your Google Gemini API key. With native multimodal processing, no local Tesseract installation is needed, and requests are transmitted securely with zero data retention and zero training on your client data.",
   },
   {
     q: "How does VeriAudit integrate with Microsoft Excel?",
@@ -61,7 +61,7 @@ export function Contact() {
               Everything you need to know.
             </h2>
             <p className="mt-4 max-w-[600px] text-base sm:text-lg leading-[1.6] text-body font-normal">
-              If you have more questions regarding audit methodologies, local OCR architecture, or firm licensing, the fastest next step is a 20-minute call with our audit engineering team.
+              If you have more questions regarding audit methodologies, Gemini API architecture, or firm licensing, the fastest next step is a 20-minute call with our audit engineering team.
             </p>
             <div className="mt-8">
               <a

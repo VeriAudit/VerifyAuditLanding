@@ -9,13 +9,15 @@ const tiers = [
     label: "Solo / Boutique Practice",
     entities: "10",
     entitiesUnit: "audit entities",
-    price: "₨ 30,000",
+    price: "₨ 8,000",
     priceUnit: "/ month",
-    perEntity: "₨ 3,000 per entity",
+    perEntity: "₨ 800 per entity",
     desc: "For independent audit practitioners managing up to 10 entities per month.",
     features: [
       "Full Microsoft Excel Add-in access",
-      "Unlimited local Tesseract OCR",
+      "Google Gemini API key integration",
+      "Document scans allocated per entity",
+      "No Tesseract setup required",
       "Exact & WHT reconciliation",
       "All 7 forensic anomaly scanners",
       "Schedule III lead schedules",
@@ -27,12 +29,13 @@ const tiers = [
     badge: "Most Popular · Recommended",
     entities: "25",
     entitiesUnit: "audit entities",
-    price: "₨ 1,25,000",
+    price: "₨ 40,000",
     priceUnit: "/ month",
-    perEntity: "₨ 5,000 per entity",
+    perEntity: "₨ 1,600 per entity",
     desc: "Designed for expanding SME audit firms and medium practices handling multiple concurrent engagements.",
     features: [
       "Everything in Solo / Boutique",
+      "Higher Gemini API scan quota per entity",
       "Multi-user engagement sharing",
       "4-tier auto-matching engine",
       "Executive exception memos (PDF)",
@@ -51,6 +54,7 @@ const tiers = [
     desc: "For large partnership practices, enterprise networks, and bespoke volume requirements.",
     features: [
       "Everything in SMEs & Medium Firms",
+      "Custom / pooled Gemini API scan quotas",
       "Firm-wide volume pooled licensing",
       "Custom ERP integration assistance",
       "EQR sign-off compliance blocks",
@@ -64,10 +68,10 @@ const tiers = [
 const inclusions = [
   "Pay for the audit",
   "Unlimited storage",
-  "Unlimited OCR",
-  "Unlimited LLM",
+  "Google Gemini API integration",
+  "Document scans per entity",
+  "No Tesseract setup needed",
   "Unlimited team members",
-  "Zero data leaves your machine",
 ];
 
 export function Pricing() {
@@ -84,7 +88,7 @@ export function Pricing() {
               discover our products
             </h2>
             <p className="mt-4 text-base sm:text-lg leading-relaxed text-body max-w-2xl font-medium">
-              Audit is already complicated. We kept pricing simple: flat monthly licensing with no per-seat games, unlimited users, and local execution.
+              Audit is already complicated. We kept pricing simple: flat monthly licensing per entity, Google Gemini API multimodal parsing with dedicated scans per entity, and no per-seat games.
             </p>
           </Reveal>
         </div>

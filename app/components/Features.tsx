@@ -48,18 +48,18 @@ const cards = [
     badgeBg: "rgba(20, 53, 34, 0.12)",
     label: "Step 01 · Ingestion & Evidence Vault",
     title: "Multi-Source Document Ingestion.",
-    body: "Drop client bank statements, vendor tax invoices, withholding tax challans, and payroll summaries in PDF, JPG, PNG, or XLSX. Automatic 200 DPI subprocess OCR extracts data with zero cloud uploads.",
+    body: "Drop client bank statements, vendor tax invoices, withholding tax challans, and payroll summaries in PDF, JPG, PNG, or XLSX. Automatic extraction processes data directly using your Google Gemini API key with zero manual keying.",
     mock: {
       sheet: "INGESTION_QUEUE.xlsx",
       title: "Active Evidence Ingestion Queue",
-      badge: "Local OCR Active",
+      badge: "Gemini Vision Active",
       headers: ["Voucher ID", "Source Doc", "Extracted", "Security"],
       rows: [
         { col1: "VCH-2024-001", col2: "HBL_Stmt_May.pdf", col3: "1,420 rows", status: "Zero Cloud Send" },
-        { col1: "VCH-2024-002", col2: "Invoices_Batch.pdf", col3: "48 Invoices", status: "Local 200 DPI" },
+        { col1: "VCH-2024-002", col2: "Invoices_Batch.pdf", col3: "48 Invoices", status: "Gemini Multimodal" },
         { col1: "VCH-2024-003", col2: "FBR_WHT_CPR.pdf", col3: "Sec 153 Math", status: "Verified Filer" },
       ],
-      footer: "Local Tesseract 5.x Subprocess · Zero Retention",
+      footer: "Google Gemini API Pipeline · No Tesseract Needed",
     },
   },
   {
@@ -67,12 +67,12 @@ const cards = [
     text: "#22201C",
     badgeBg: "rgba(34, 32, 28, 0.12)",
     label: "Step 02 · Dual-Engine Text & Data Extraction",
-    title: "Local OCR & Structured Field Parsing.",
-    body: "Two-stage verification pipeline: local Tesseract 5.x extracts raw tabular numbers within bounded 60s hard timeouts, while deterministic LLM parsing extracts validated NTNs, CPR numbers, gross amounts, and sales tax splits.",
+    title: "Google Gemini Multimodal & Structured Field Parsing.",
+    body: "Direct multimodal pipeline: powered natively by your Google Gemini API key to parse raw tabular numbers, validated NTNs, CPR numbers, gross amounts, and sales tax splits directly without external OCR dependencies like Tesseract.",
     mock: {
       sheet: "PARSED_VOUCHERS.xlsx",
       title: "Extracted Voucher #INV-8842",
-      badge: "Deterministic LLM",
+      badge: "Gemini Multimodal",
       headers: ["Field Name", "Extracted Value", "FBR Tax Code", "Status"],
       rows: [
         { col1: "Vendor NTN / CPR", col2: "1428570-3 / CPR-994", col3: "Active Taxpayer", status: "Validated" },

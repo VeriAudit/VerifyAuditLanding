@@ -46,7 +46,7 @@ export function Footer() {
 
             <div className="mt-6 flex items-center gap-2 text-xs text-white/60">
               <ShieldCheck size={14} className="text-emerald-400 shrink-0" />
-              <span>Zero cloud data retention · 100% local OCR execution</span>
+              <span>Zero cloud data retention · Powered by Google Gemini API</span>
             </div>
           </div>
 
@@ -101,7 +101,7 @@ export function Footer() {
                 </li>
                 <li>
                   <a
-                    href={`mailto:${email}?subject=Local%20OCR%20Security%20Architecture%20Pack`}
+                    href={`mailto:${email}?subject=Gemini%20API%20Security%20Architecture%20Pack`}
                     className="text-white/70 hover:text-white transition-colors"
                   >
                     Security Architecture Pack
