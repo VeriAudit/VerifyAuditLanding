@@ -93,7 +93,7 @@ export default function Pricing() {
           <div className="section-head">
             <p className="eyebrow">For audit firms</p>
             <h2>External Audit</h2>
-            <p>Choose a plan for your firm's team size and workflow.</p>
+            <p>Choose a plan for your firm&apos;s team size and workflow.</p>
           </div>
           <PlanCards plans={externalPlans} />
         </div>
