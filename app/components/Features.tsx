@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import {
   Upload,
   Sparkles,
@@ -214,7 +214,7 @@ function StackFeatureCard({
   card: (typeof cards)[0];
   index: number;
   total: number;
-  active: any;
+  active: MotionValue<number>;
   E: number;
   C: number;
   gap: number;
