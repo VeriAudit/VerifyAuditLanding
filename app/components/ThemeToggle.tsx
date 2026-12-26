@@ -1,17 +1,18 @@
 "use client";
 
 import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
 
+const subscribe = () => () => {};
+
 export function ThemeToggle() {
-  const { theme, setTheme, resolvedTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
+  const { setTheme, resolvedTheme } = useTheme();
 
-  // Avoid hydration mismatch — don't render icon until mounted.
-  useEffect(() => setMounted(true), []);
+  // The theme is unknown on the server, so don't read it until mounted: false on the server and during hydration, true after.
+  const mounted = useSyncExternalStore(subscribe, () => true, () => false);
 
-  const current = theme === "system" ? resolvedTheme : theme;
+  const current = mounted ? resolvedTheme : undefined;
   const next = current === "dark" ? "light" : "dark";
 
   return (

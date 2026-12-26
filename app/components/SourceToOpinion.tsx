@@ -137,7 +137,7 @@ export function SourceToOpinion() {
               <button
                 key={f.id}
                 type="button"
-                onClick={() => setFilter(f.id as any)}
+                onClick={() => setFilter(f.id as typeof filter)}
                 className={`rounded-full px-4 py-1.5 text-xs font-medium transition-all ${
                   filter === f.id
                     ? "bg-[#163326] text-white shadow-sm"
