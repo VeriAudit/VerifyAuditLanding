@@ -2,51 +2,9 @@ import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { ThemeProvider } from "./components/ThemeProvider";
 import { TopNav } from "./components/TopNav";
-import { SmoothScroll } from "./components/SmoothScroll";
+import { Footer } from "./components/Footer";
 import "./globals.css";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-mono",
-  display: "swap",
-});
-
-export const metadata: Metadata = {
-  title: "VeriAudit — AI Powered Audit Automation",
-  description:
-    "An Excel add-in for Pakistani audit teams. Import PDFs, run Google Gemini document parsing, and write structured rows straight into your workbook.",
-};
-
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${inter.variable} ${mono.variable}`}
-    >
-      <body className="relative min-h-screen bg-canvas text-ink antialiased selection:bg-[#E8F2EC] selection:text-[#163326]">
-        <ThemeProvider
-          attribute="data-theme"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <SmoothScroll />
-          <TopNav />
-          <main>{children}</main>
-        </ThemeProvider>
-      </body>
-    </html>
-  );
-}
+const inter=Inter({subsets:["latin"],variable:"--font-inter",display:"swap"});
+const mono=JetBrains_Mono({subsets:["latin"],variable:"--font-mono",display:"swap"});
+export const metadata: Metadata={metadataBase:new URL("https://veriaudit.tech"),title:{default:"VeriAudit | Audit work traced to its source",template:"%s | VeriAudit"},description:"VeriAudit helps audit teams review financial data, trace evidence and prepare working papers.",openGraph:{title:"VeriAudit | Audit work traced to its source",description:"A clearer way to review financial evidence and audit work.",url:"https://veriaudit.tech",siteName:"VeriAudit",type:"website"},twitter:{card:"summary_large_image",title:"VeriAudit | Audit work traced to its source",description:"A clearer way to review financial evidence and audit work."}};
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en" className={`${inter.variable} ${mono.variable}`}><body><ThemeProvider attribute="data-theme" defaultTheme="light" forcedTheme="light"><TopNav/><main>{children}</main><Footer/></ThemeProvider></body></html>}

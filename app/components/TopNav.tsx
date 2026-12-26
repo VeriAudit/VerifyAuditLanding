@@ -1,58 +1,13 @@
-"use client";
-
-import * as React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ThemeToggle } from "./ThemeToggle";
+import { Menu } from "lucide-react";
 
-const navItems = [
-  { label: "Features", href: "#features" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "FAQ", href: "#faq" },
-];
-
+const links = [{ href: "/#how-it-works", label: "How it works" }, { href: "/#products", label: "Products" }, { href: "/pricing", label: "Pricing" }, { href: "/security", label: "Security" }, { href: "/#faq", label: "FAQ" }];
 export function TopNav() {
-  return (
-    <header className="fixed top-4 inset-x-0 z-50 flex justify-center px-4 pointer-events-none">
-      <nav className="pointer-events-auto flex h-14 w-full max-w-4xl items-center justify-between rounded-full px-4 sm:px-6 bg-surface-card border border-hairline shadow-[0_8px_30px_rgba(0,0,0,0.12)]">
-        {/* Brand: logo image + wordmark */}
-        <Link href="/" className="flex items-center gap-2 text-ink hover:opacity-90 transition">
-          <Image
-            src="/assets/logo.png"
-            alt="VeriAudit logo"
-            width={28}
-            height={28}
-            className="h-7 w-auto object-contain"
-            priority
-          />
-          <span className="font-display text-xl tracking-tight font-semibold">VeriAudit</span>
-        </Link>
-
-        {/* Center navigation */}
-        <ul className="hidden items-center gap-1 sm:flex">
-          {navItems.map((item) => (
-            <li key={item.href}>
-              <Link
-                href={item.href}
-                className="rounded-full px-3 py-1 text-xs font-medium text-body hover:bg-surface-soft hover:text-ink transition"
-              >
-                {item.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-
-        {/* Right cluster: primary CTA + theme toggle */}
-        <div className="flex items-center gap-2">
-          <a
-            href="mailto:Veriaudit.com@gmail.com?subject=VeriAudit%20Product%20Inquiry%20%E2%80%94%20Book%20a%20Call"
-            className="inline-flex h-8 items-center justify-center rounded-full bg-emerald-400 px-4 text-xs font-semibold text-[#163326] hover:bg-emerald-300 shadow-sm transition-all hover:scale-[1.02]"
-          >
-            Book a Call
-          </a>
-          <ThemeToggle />
-        </div>
-      </nav>
-    </header>
-  );
+  return <header className="site-header"><nav className="site-nav wrap" aria-label="Main navigation">
+    <Link className="brand" href="/" aria-label="VeriAudit home"><Image src="/assets/logo.png" alt="" width={38} height={38} priority /><span>VeriAudit</span></Link>
+    <div className="nav-links">{links.map(x => <Link key={x.href} href={x.href}>{x.label}</Link>)}</div>
+    <Link className="button button-small" href="/book-demo">Book a demo</Link>
+    <details className="mobile-nav"><summary aria-label="Open navigation"><Menu size={22}/></summary><div>{links.map(x=><Link key={x.href} href={x.href}>{x.label}</Link>)}<Link href="/book-demo">Book a demo</Link></div></details>
+  </nav></header>
 }

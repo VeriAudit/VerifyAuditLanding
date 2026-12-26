@@ -1,0 +1,1 @@
+import{MetadataRoute}from"next";export default function sitemap():MetadataRoute.Sitemap{return["/","/pricing","/security","/book-demo","/privacy","/terms"].map(path=>({url:`https://veriaudit.tech${path}`,lastModified:new Date(),changeFrequency:"monthly",priority:path==="/"?1:.7}))}
