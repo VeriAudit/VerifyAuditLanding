@@ -1,2 +1,113 @@
 import Link from "next/link";
-const audit=[{name:"Free trial",price:"Free",unit:"one engagement",items:["One full engagement","Core audit workflow","Fair use page limit"]},{name:"Pay as you go",price:"PKR 15,000",unit:"per engagement",items:["All features","Team members on the engagement","Support during setup"]},{name:"Firm Pack",price:"PKR 150,000",unit:"per year · 15 engagements",items:["All features","Priority support","Onboarding session"],featured:true}];const internal=[{name:"Starter",price:"PKR 20,000",unit:"per month",items:["1 company","Monthly bank-to-book checks","Vendor and payroll checks","Findings tracker"]},{name:"Growth",price:"PKR 45,000",unit:"per month",items:["Up to 3 companies or branches","All listed tests","Board report","Action-plan tracking"],featured:true},{name:"Custom",price:"Let’s talk",unit:"groups and providers",items:["Multiple entities","Group workflows","Outsourced providers"]}];function Plans({plans}:{plans:typeof audit}){return <div className="plan-grid">{plans.map(p=><article className={`plan-card ${p.featured?"recommended":""}`} key={p.name}><p className="eyebrow">{p.name}</p><div className="price">{p.price}</div><p>{p.unit}</p><ul>{p.items.map(x=><li key={x}>{x}</li>)}</ul><Link className="button" href={`/book-demo?plan=${encodeURIComponent(p.name)}`}>{p.name==="Free trial"?"Try one engagement":"Talk to our team"}</Link></article>)}</div>};export default function Pricing(){return <><section className="page-hero"><div className="wrap"><p className="eyebrow">Simple pricing</p><h1>Choose a plan around how you work.</h1><p>Audit firms buy per engagement. Internal audit teams work month to month.</p></div></section><section className="section" id="external"><div className="wrap"><div className="section-head"><p className="eyebrow">For CA firms</p><h2>External Audit</h2><p>Start with one engagement or plan your year with a prepaid pack.</p></div><Plans plans={audit}/><p className="form-note">Fair-use limits apply to the free trial. Firm Pack terms will be confirmed before purchase. Enterprise includes volume terms, optional in-country hosting, EQR workflow, account management and SLA by agreement.</p></div></section><section className="section tinted" id="internal"><div className="wrap"><div className="section-head"><p className="eyebrow">For SMEs</p><h2>Internal Audit</h2></div><Plans plans={internal}/><p className="form-note">Annual billing and discounts can be discussed with the team.</p></div></section></>}
+
+type Plan = {
+  name: string;
+  price: string;
+  unit: string;
+  audience: string;
+  features: string[];
+  featured?: boolean;
+};
+
+const externalPlans: Plan[] = [
+  {
+    name: "SME",
+    price: "PKR 5,000",
+    unit: "per user / month",
+    audience: "For small audit teams getting started.",
+    features: ["Core engagement workspace", "Trial balance review", "Essential audit workflows"],
+  },
+  {
+    name: "Mid-size",
+    price: "PKR 8,000",
+    unit: "per user / month",
+    audience: "For growing firms that need the full toolkit.",
+    features: ["All features", "Full audit workflow", "Team review and collaboration"],
+    featured: true,
+  },
+  {
+    name: "Enterprise",
+    price: "Let's talk",
+    unit: "tailored for your firm",
+    audience: "For larger firms with custom requirements.",
+    features: ["Custom firm-wide setup", "Enterprise support", "Tailored onboarding"],
+  },
+];
+
+const internalPlans: Plan[] = [
+  {
+    name: "Starter",
+    price: "PKR 20,000",
+    unit: "per month",
+    audience: "For one company starting regular reviews.",
+    features: ["1 company", "Limited features", "Findings tracker"],
+  },
+  {
+    name: "Growth",
+    price: "PKR 50,000",
+    unit: "per month",
+    audience: "For teams reviewing multiple operations.",
+    features: ["Up to 3 companies or branches", "All features", "Board report and action tracking"],
+    featured: true,
+  },
+  {
+    name: "Enterprise",
+    price: "Let's talk",
+    unit: "tailored for your organization",
+    audience: "For groups and larger internal audit teams.",
+    features: ["Multiple entities", "Group workflows", "Custom support and onboarding"],
+  },
+];
+
+function PlanCards({ plans }: { plans: Plan[] }) {
+  return (
+    <div className="plan-grid">
+      {plans.map((plan) => (
+        <article className={`plan-card ${plan.featured ? "recommended" : ""}`} key={plan.name}>
+          <p className="eyebrow">{plan.name}</p>
+          <h3 className="price">{plan.price}</h3>
+          <p className="plan-unit">{plan.unit}</p>
+          <p className="plan-audience">{plan.audience}</p>
+          <ul>{plan.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
+          <Link className="button" href={`/book-demo?plan=${encodeURIComponent(plan.name)}`}>
+            {plan.name === "Enterprise" ? "Talk to our team" : "Get started"}
+          </Link>
+        </article>
+      ))}
+    </div>
+  );
+}
+
+export default function Pricing() {
+  return (
+    <>
+      <section className="page-hero">
+        <div className="wrap">
+          <p className="eyebrow">Pricing</p>
+          <h1>Plans that fit your team.</h1>
+          <p>Per-user pricing for External Audit. Simple monthly plans for Internal Audit.</p>
+        </div>
+      </section>
+      <section className="section" id="external">
+        <div className="wrap">
+          <div className="section-head">
+            <p className="eyebrow">For audit firms</p>
+            <h2>External Audit</h2>
+            <p>Choose a plan for your firm's team size and workflow.</p>
+          </div>
+          <PlanCards plans={externalPlans} />
+        </div>
+      </section>
+      <section className="section tinted" id="internal">
+        <div className="wrap">
+          <div className="section-head">
+            <p className="eyebrow">For SMEs and enterprises</p>
+            <h2>Internal Audit</h2>
+            <p>Review business activity regularly and keep follow-up work in one place.</p>
+          </div>
+          <PlanCards plans={internalPlans} />
+        </div>
+      </section>
+    </>
+  );
+}
